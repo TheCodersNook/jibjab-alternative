@@ -5,8 +5,15 @@ import {
 } from './draw.js';
 import { drawSceneBackground, drawSceneForeground } from './scenes.js';
 import { drawCharacter } from './characters.js';
+import {
+  computePositions, computeCastShow, getCamera, getShowState, sceneFor,
+  COMIC_BURSTS, FLOAT_EMOJI, TRAVEL_VEHICLES,
+} from './choreo.js';
 
+export { computePositions };
 export const BPM_BY_TEMPLATE = { disco: 120, lastSlice: 120, breakroom: 120, funk: 130, nocturne: 80, sax: 120 };
+const CONFETTI_COLORS = ['#FF4FA3', '#FFE45C', '#38D6FF', '#B7FF3C', '#FF8A3D', '#FFF6E9'];
+const fract = (x) => x - Math.floor(x);
 
 export function cleanName(value, fallback, max = 22) {
   const v = String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -19,30 +26,6 @@ export function cleanPS(value) {
 
 export function personalText(str, names) {
   return String(str).replaceAll('{to}', names.to).replaceAll('{from}', names.from);
-}
-
-// Character placement for a cast of 1–5, adapted to wide, square and tall frames.
-export function computePositions(W, H, mode, count) {
-  const n = Math.max(1, Math.min(5, count));
-  if (mode === 'tall') {
-    const tall = {
-      1: [[0.5, 0.835, 1.5]],
-      2: [[0.3, 0.56, 1.12], [0.7, 0.86, 1.24]],
-      3: [[0.29, 0.545, 1.08], [0.71, 0.545, 1.08], [0.5, 0.86, 1.24]],
-      4: [[0.29, 0.52, 1.02], [0.71, 0.52, 1.02], [0.29, 0.855, 1.12], [0.71, 0.855, 1.12]],
-      5: [[0.27, 0.485, 0.9], [0.73, 0.485, 0.9], [0.5, 0.69, 1.02], [0.26, 0.86, 1.06], [0.74, 0.86, 1.06]],
-    };
-    return tall[n].map(([x, y, s]) => ({ x: x * W, footY: y * H, scale: s }));
-  }
-  const table = {
-    1: [[0.5, 0.855, 1.12]],
-    2: [[0.36, 0.855, 1.02], [0.64, 0.855, 1.02]],
-    3: [[0.23, 0.855, 0.93], [0.5, 0.866, 0.99], [0.77, 0.855, 0.93]],
-    4: [[0.14, 0.855, 0.87], [0.385, 0.864, 0.93], [0.615, 0.864, 0.93], [0.86, 0.855, 0.87]],
-    5: [[0.085, 0.855, 0.77], [0.29, 0.861, 0.83], [0.5, 0.868, 0.9], [0.71, 0.861, 0.83], [0.915, 0.855, 0.77]],
-  };
-  const k = mode === 'square' ? 1.14 : 1;
-  return table[n].map(([x, y, s]) => ({ x: x * W, footY: y * H, scale: s * k }));
 }
 
 export function makeFrameState({ template, images, to, from, ps, format }) {
@@ -60,13 +43,16 @@ export function makeFrameState({ template, images, to, from, ps, format }) {
 }
 
 export function renderFrame(ctx, state, uInput) {
-  const { W, H, mode, template, images } = state;
+  const { W, H, mode, template } = state;
   const u = clamp(uInput, 0, 1);
   const duration = state.duration || 24;
   const tSec = u * duration;
   const bpm = BPM_BY_TEMPLATE[template.id] || 120;
   const beat = (tSec * bpm) / 60;
   const tall = mode === 'tall';
+  const show = getShowState(u);
+  const VW = W * (tall ? 1.1 : 1.2);
+  const VH = H * (tall ? 1.025 : 1.035);
   const sceneCtx = {
     W, H, mode, tall, square: mode === 'square', u, tSec, beat, template,
     to: state.to, from: state.from, ps: state.ps,
@@ -78,12 +64,46 @@ export function renderFrame(ctx, state, uInput) {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, W, H);
 
-  drawSceneBackground(ctx, template.id, sceneCtx);
+  if (show.transitioning) {
+    // Travel wipe: the old set slides out left while the new set rolls in from the right.
+    const p = show.p;
+    drawScenePanel(ctx, state, sceneCtx, show.fromAct, 1, VW, VH, beat, tSec, u, -W * p);
+    drawScenePanel(ctx, state, sceneCtx, show.toAct, 0, VW, VH, beat, tSec, u, W * (1 - p));
+    drawTravelSeam(ctx, state, sceneCtx, show.toAct, p);
+  } else {
+    drawScenePanel(ctx, state, sceneCtx, show.act, show.actU, VW, VH, beat, tSec, u, 0);
+    drawSceneSign(ctx, state, sceneCtx, sceneFor(template.id, show.act), show.act);
+    drawShowEffects(ctx, state, sceneCtx, show.act);
+  }
+  drawOverlay(ctx, state, sceneCtx);
+  ctx.restore();
+}
 
-  // Draw back rows first, and center characters in front of outer ones.
-  const ordered = computePositions(W, H, mode, template.castCount)
-    .map((p, i) => ({ ...p, i }))
-    .sort((a, b) => (a.footY - b.footY) || (Math.abs(b.x - W / 2) - Math.abs(a.x - W / 2)));
+// Draws one complete set + cast + foreground inside a clipped, translated panel.
+function drawScenePanel(ctx, state, baseCtx, act, actU, VW, VH, beat, tSec, u, offsetX) {
+  const { W, H, mode, template, images } = state;
+  const route = sceneFor(template.id, act);
+  const cam = getCamera(act, actU, VW, VH, W, H, beat);
+  const pc = {
+    ...baseCtx,
+    W: VW, H: VH, u, tSec, beat, to: state.to, from: state.from, ps: state.ps,
+    ...route,
+  };
+  const cast = computeCastShow({
+    templateId: template.id, count: template.castCount, W, H, mode,
+    camX: cam.x, camY: cam.y, act, actU, beat,
+  });
+  // Back rows first, and center characters in front of outer ones.
+  const ordered = cast.slice().sort((a, b) => (a.footY - b.footY) || (Math.abs(b.x - VW / 2) - Math.abs(a.x - VW / 2)));
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(offsetX, 0, W, H);
+  ctx.clip();
+  ctx.translate(offsetX, 0);
+  ctx.save();
+  ctx.translate(-cam.x, -cam.y);
+  drawSceneBackground(ctx, route.set, pc);
   for (const p of ordered) {
     drawCharacter(ctx, {
       templateId: template.id,
@@ -96,11 +116,229 @@ export function renderFrame(ctx, state, uInput) {
       tSec,
       roleIndex: p.i,
       roleName: template.roles[p.i] || 'Special Guest',
+      act,
+      actU,
+      accent: template.accent,
+      motion: p.motion,
     });
   }
+  drawSceneForeground(ctx, route.set, pc);
+  ctx.restore();
+  ctx.restore();
+}
 
-  drawSceneForeground(ctx, template.id, sceneCtx);
-  drawOverlay(ctx, state, sceneCtx);
+function drawTravelSeam(ctx, state, sc, toAct, p) {
+  const { W, H, template, mode } = state;
+  const tall = mode === 'tall';
+  const route = sceneFor(template.id, toAct);
+  const x = W * (1 - p);
+  const bw = Math.max(46, W * 0.05);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - bw / 2, 0, bw, H);
+  ctx.clip();
+  ctx.fillStyle = INK;
+  ctx.fillRect(x - bw / 2, 0, bw, H);
+  ctx.fillStyle = template.accent;
+  ctx.fillRect(x - bw / 2, 0, 7, H);
+  ctx.fillRect(x + bw / 2 - 7, 0, 7, H);
+  ctx.strokeStyle = CREAM;
+  ctx.lineWidth = Math.max(4, bw * 0.09);
+  ctx.setLineDash([26, 24]);
+  ctx.lineDashOffset = -p * 220;
+  ctx.beginPath();
+  ctx.moveTo(x, 0);
+  ctx.lineTo(x, H);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  // Bouncing vehicle riding the seam.
+  const bounce = Math.abs(Math.sin(p * Math.PI * 5)) * H * 0.014;
+  const cy = H * (tall ? 0.4 : 0.36) - bounce;
+  const rad = Math.max(34, Math.min(W, H) * 0.06);
+  ctx.save();
+  ctx.translate(x, cy);
+  ctx.rotate(Math.sin(p * Math.PI * 6) * 0.08);
+  circle(ctx, 0, 0, rad, CREAM, INK, 6);
+  label(ctx, TRAVEL_VEHICLES[template.id] || '🚌', 2, 3, { size: rad * 1.15, align: 'center', font: FONT_BODY });
+  ctx.restore();
+
+  // NEXT STOP banner, below the badges and above the cast.
+  const text = `NEXT STOP: ${route.label.toUpperCase()}`;
+  const maxW = W * (tall ? 0.8 : 0.5);
+  const fs = fitFontSize(ctx, text, maxW - 36, tall ? 25 : Math.max(22, H * 0.038), 15, 800, FONT_DISPLAY);
+  ctx.font = `800 ${fs}px ${FONT_DISPLAY}`;
+  const tw = ctx.measureText(text).width + fs * 1.9;
+  const bh = fs * 1.95;
+  const by = H * (tall ? 0.165 : 0.148) + Math.sin(p * Math.PI) * 8;
+  ctx.save();
+  ctx.translate(W / 2, by);
+  ctx.rotate(-0.025);
+  rr(ctx, -tw / 2 + 5, -bh / 2 + 6, tw, bh, bh / 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.fill();
+  rr(ctx, -tw / 2, -bh / 2, tw, bh, bh / 2);
+  fillStroke(ctx, template.accent, INK, Math.max(4, fs * 0.16));
+  label(ctx, text, 0, 1, { size: fs, weight: 800, fill: INK, align: 'center', font: FONT_DISPLAY });
+  ctx.restore();
+}
+
+function drawSceneSign(ctx, state, sc, route, act) {
+  const { W, H, mode, template } = state;
+  const tall = mode === 'tall';
+  const square = mode === 'square';
+  const text = `${act + 1}/3 · ${route.label.toUpperCase()}`;
+  const maxW = W * (tall ? 0.62 : square ? 0.34 : 0.28);
+  const baseFs = tall ? 23 : Math.max(17, H * 0.032);
+  const fs = fitFontSize(ctx, text, maxW - fsPad(baseFs), baseFs, 13, 800, FONT_DISPLAY);
+  ctx.font = `800 ${fs}px ${FONT_DISPLAY}`;
+  const tw = Math.min(maxW, ctx.measureText(text).width + fs * 2.5);
+  const bh = fs * 1.9;
+  const cx = W / 2;
+  const cy = H * (tall ? 0.094 : 0.108) + Math.sin(sc.tSec * 1.8 + act) * 2;
+  ctx.save();
+  ctx.globalAlpha = 0.97;
+  ctx.translate(cx, cy);
+  ctx.rotate((act === 1 ? 1 : -1) * 0.012 + Math.sin(sc.tSec * 1.3 + act * 2) * 0.007);
+  rr(ctx, -tw / 2 + 5, -bh / 2 + 6, tw, bh, bh / 2);
+  ctx.fillStyle = 'rgba(0,0,0,0.32)';
+  ctx.fill();
+  rr(ctx, -tw / 2, -bh / 2, tw, bh, bh / 2);
+  fillStroke(ctx, CREAM, INK, Math.max(4, fs * 0.16));
+  circle(ctx, -tw / 2 + bh * 0.5, 0, bh * 0.18, template.accent, INK, 2.5);
+  label(ctx, text, bh * 0.2, 1, { size: fs, weight: 800, fill: INK, align: 'center', font: FONT_DISPLAY });
+  ctx.restore();
+
+  // Tiny comic caption under the stop sign (wide/square only, and skipped on the
+  // rooftop set so it never covers the billboard lettering).
+  if (!tall && route.sub && route.set !== 'sax') {
+    const sub = String(route.sub).toUpperCase();
+    const sfs = fitFontSize(ctx, sub, maxW * 0.95 - 24, Math.max(13, fs * 0.56), 10, 800, FONT_BODY);
+    ctx.save();
+    ctx.globalAlpha = 0.94;
+    ctx.font = `800 ${sfs}px ${FONT_BODY}`;
+    const sw = ctx.measureText(sub).width + sfs * 1.6;
+    const sy = cy + bh / 2 + sfs * 1.35;
+    ctx.translate(cx, sy);
+    ctx.rotate(0.018 * (act === 1 ? -1 : 1));
+    rr(ctx, -sw / 2, -sfs, sw, sfs * 2, sfs);
+    fillStroke(ctx, 'rgba(14,8,28,0.78)', template.accent, 2);
+    label(ctx, sub, 0, 1, { size: sfs, weight: 800, fill: CREAM, align: 'center', font: FONT_BODY });
+    ctx.restore();
+  }
+}
+
+function fsPad(fs) {
+  return fs * 2.5;
+}
+
+function drawShowEffects(ctx, state, sc, act) {
+  const { W, H, mode, template } = state;
+  const tall = mode === 'tall';
+  const { u, tSec } = sc;
+
+  // Floating emoji drift upward through the whole show.
+  if (u > 0.06) {
+    const list = FLOAT_EMOJI[template.id] || FLOAT_EMOJI.disco;
+    const count = tall ? 7 : 9;
+    const fade = smooth(0, 1, (u - 0.06) / 0.05) * (u > 0.9 ? clamp((0.928 - u) / 0.028, 0, 1) : 1);
+    if (fade > 0.01) {
+      for (let k = 0; k < count; k++) {
+        const speed = 0.03 + 0.012 * (k % 3);
+        const prog = fract(tSec * speed + k * 0.173);
+        const raw = fract(k * 0.381 + 0.07 * Math.sin(tSec * 0.5 + k));
+        const x = W * (0.06 + 0.88 * raw);
+        const y = H * (0.82 - prog * 0.68) + Math.sin(tSec * 2 + k) * H * 0.012;
+        const edge = Math.min(1, Math.sin(Math.PI * prog) * 2.2);
+        const size = H * (0.036 + 0.012 * (k % 3 === 0 ? 0 : 1)) * (tall ? 1.1 : 1);
+        ctx.save();
+        ctx.globalAlpha = 0.84 * fade * edge;
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(tSec * 1.6 + k * 1.7) * 0.38);
+        label(ctx, list[k % list.length], 0, 0, { size, align: 'center', font: FONT_BODY });
+        ctx.restore();
+      }
+    }
+  }
+
+  // Comic starburst call-outs.
+  for (const b of COMIC_BURSTS[template.id] || []) {
+    if (u >= b.start && u <= b.end) {
+      drawComicBurst(ctx, state, b, (u - b.start) / (b.end - b.start), tSec);
+    }
+  }
+
+  // Finale confetti shower.
+  if (u > 0.845) drawFinaleConfetti(ctx, state, u, (u - 0.845) / 0.155);
+}
+
+function drawComicBurst(ctx, state, b, p, tSec) {
+  const { W, H, mode, template } = state;
+  const tall = mode === 'tall';
+  const pop = p < 0.22 ? easeOutBack(p / 0.22) : 1;
+  const fadeOut = p > 0.8 ? clamp((1 - p) / 0.2, 0, 1) : 1;
+  const cx = W * (tall ? (b.x < 0.5 ? 0.3 : 0.7) : b.x);
+  const cy = H * (b.y + (tall ? 0.07 : 0));
+  const maxW = W * (tall ? 0.56 : 0.3);
+  const baseFs = Math.min(H * 0.085, W * 0.062);
+  const fs = fitFontSize(ctx, b.text, maxW - baseFs * 0.9, baseFs, 20, 800, FONT_DISPLAY);
+  ctx.font = `800 ${fs}px ${FONT_DISPLAY}`;
+  const tw = ctx.measureText(b.text).width;
+  const bw = tw + fs * 1.1;
+  const bh = fs * 1.5;
+  ctx.save();
+  ctx.globalAlpha = fadeOut;
+  ctx.translate(cx, cy);
+  ctx.rotate(b.rot + Math.sin(tSec * 6) * 0.025);
+  ctx.scale(pop, pop * (1 + 0.06 * Math.sin(tSec * 14)));
+  const spikes = 14;
+  for (let pass = 0; pass < 2; pass++) {
+    const inner = pass === 1;
+    ctx.beginPath();
+    for (let i = 0; i < spikes * 2; i++) {
+      const ang = (i / (spikes * 2)) * TAU - Math.PI / 2;
+      const rad = (i % 2 === 0 ? 1 : 0.78) * (inner ? 0.84 : 1);
+      const px = Math.cos(ang) * (bw / 2 + fs * 0.42) * rad;
+      const py = Math.sin(ang) * (bh / 2 + fs * 0.5) * rad;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    if (inner) fillStroke(ctx, CREAM, null, 0);
+    else fillStroke(ctx, template.accent, INK, Math.max(5, fs * 0.14));
+  }
+  label(ctx, b.text, 0, 2, { size: fs, weight: 800, fill: INK, align: 'center', font: FONT_DISPLAY });
+  ctx.restore();
+}
+
+function drawFinaleConfetti(ctx, state, u, p) {
+  const { W, H, mode } = state;
+  const tall = mode === 'tall';
+  const fade = smooth(0, 1, p * 6) * (u > 0.905 ? clamp((0.928 - u) / 0.028, 0, 1) : 1);
+  if (fade <= 0.01) return;
+  const count = tall ? 26 : 32;
+  ctx.save();
+  for (let i = 0; i < count; i++) {
+    const r1 = fract(Math.sin(i * 127.1 + 11.3) * 43758.5453);
+    const r2 = fract(Math.sin(i * 269.5 + 3.7) * 24634.6345);
+    const r3 = fract(Math.sin(i * 419.2 + 7.1) * 17341.123);
+    const delay = r3 * 0.38;
+    const q = clamp((p - delay) / (1 - delay));
+    if (q <= 0) continue;
+    const x = W * (0.03 + 0.94 * r1) + Math.sin(q * 9 + i) * W * 0.025;
+    const y = H * (-0.06 + q * 1.02 * (0.72 + 0.3 * r2));
+    const rot = q * (5 + r2 * 6) * (i % 2 ? 1 : -1) + i;
+    const w = Math.max(7, W * 0.009 * (0.7 + r2 * 0.9));
+    const h = w * (0.45 + 0.5 * Math.abs(Math.sin(q * 12 + i)));
+    ctx.save();
+    ctx.globalAlpha = 0.92 * fade;
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
   ctx.restore();
 }
 

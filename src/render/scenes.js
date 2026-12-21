@@ -1037,11 +1037,13 @@ function funkBg(ctx, c) {
     }
   });
 
-  // graffiti word
+  // graffiti word (overridable per scene)
+  const word = String(c.graffiti || 'JOY').toUpperCase();
   const wordY = H * (tall ? 0.21 : 0.255);
-  const wordSize = Math.min(tall ? W * 0.27 : W * 0.215, H * (tall ? 0.2 : 0.32));
+  const baseWordSize = Math.min(tall ? W * 0.27 : W * 0.215, H * (tall ? 0.2 : 0.32));
+  const wordSize = baseWordSize * Math.min(1, 4.1 / Math.max(4, word.length));
   glow(ctx, W * 0.5, wordY, wordSize * 2.2, '255,79,163', 0.3);
-  drawNeonWord(ctx, 'JOY', W * 0.5, wordY, wordSize, '#D7FF3F', '215,255,63', -0.06);
+  drawNeonWord(ctx, word, W * 0.5, wordY, wordSize, '#D7FF3F', '215,255,63', -0.06);
   // drips
   ctx.fillStyle = '#D7FF3F';
   ctx.strokeStyle = INK;
@@ -1586,12 +1588,14 @@ function drawSkyline(ctx, W, horizon, tSec, tall) {
   }
 }
 
-function drawBillboard(ctx, W, H, tSec, u, tall) {
+function drawBillboard(ctx, W, H, tSec, u, tall, topText = 'GLORIA', subText = 'IN EXCELSIS DEO') {
   const cx = W * 0.5;
   const cy = H * (tall ? 0.165 : 0.235);
   const bw = W * (tall ? 0.82 : 0.46);
   const bh = H * (tall ? 0.072 : 0.165);
   const loud = 0.35 + 0.65 * u;
+  const topStr = String(topText).toUpperCase();
+  const subStr = String(subText).toUpperCase();
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(-0.012);
@@ -1629,16 +1633,17 @@ function drawBillboard(ctx, W, H, tSec, u, tall) {
     const on = 0.35 + 0.65 * Math.abs(Math.sin(tSec * 4 + i * 0.9));
     circle(ctx, px, py, Math.max(4, bh * 0.035), `rgba(255,228,150,${(0.35 + 0.65 * on).toFixed(2)})`, INK, 3);
   }
-  // lettering
-  const s1 = bh * 0.42;
-  const s2 = bh * 0.225;
+  // lettering (auto-fits custom billboard text)
+  const innerW = bw * 0.86;
+  const s1 = fitFontSize(ctx, topStr, innerW, bh * 0.42, bh * 0.2, 800, FONT_DISPLAY);
+  const s2 = fitFontSize(ctx, subStr, innerW * 0.94, bh * 0.225, bh * 0.13, 800, FONT_DISPLAY);
   ctx.save();
   ctx.shadowColor = 'rgba(255,120,80,0.85)';
   ctx.shadowBlur = 8 + 22 * loud;
-  label(ctx, 'GLORIA', 0, -bh * 0.1, {
+  label(ctx, topStr, 0, -bh * 0.1, {
     size: s1, weight: 800, fill: '#FFE45C', align: 'center', font: FONT_DISPLAY, stroke: INK, strokeWidth: s1 * 0.14,
   });
-  label(ctx, 'IN EXCELSIS DEO', 0, bh * 0.24, {
+  label(ctx, subStr, 0, bh * 0.24, {
     size: s2, weight: 800, fill: '#FF8FB5', align: 'center', font: FONT_DISPLAY, stroke: INK, strokeWidth: s2 * 0.16,
   });
   ctx.restore();
@@ -1735,7 +1740,7 @@ function saxBg(ctx, c) {
   const horizon = H * (tall ? 0.64 : 0.655);
   drawSkyline(ctx, W, horizon, tSec, tall);
   // billboard sits behind the skyline top
-  drawBillboard(ctx, W, H, tSec, u, tall);
+  drawBillboard(ctx, W, H, tSec, u, tall, c.billboardTop, c.billboardSub);
 
   // rooftop parapet
   const parY = horizon - H * 0.01;

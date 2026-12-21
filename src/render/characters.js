@@ -13,13 +13,42 @@ const HEAD_R = 61;
 // ───────────────────────── shared pieces ─────────────────────────
 
 function withBody(ctx, c, bounce, tilt, sway, fn) {
+  const m = c.motion || {};
+  const jump = m.jump || 0;
+  const spin = m.spin || 0;
+  const sq = m.squash || 0;
+  const dx = m.dx || 0;
+  const mt = m.tilt || 0;
   ctx.save();
   ctx.translate(c.x, c.footY);
-  ellipse(ctx, 0, 3, 86, 15, 'rgba(8,4,20,0.28)');
-  ctx.scale(c.scale, c.scale);
-  ctx.translate(sway, -bounce);
+  const shrink = Math.min(0.45, jump / 520);
+  ellipse(ctx, 0, 3, 86 * (1 - shrink * 0.5), Math.max(7, 15 * (1 - shrink)), `rgba(8,4,20,${(0.28 - shrink * 0.13).toFixed(3)})`);
+  ctx.translate(0, -jump);
+  // Little speed arcs while a character spins.
+  if (Math.abs(spin) > 0.18) {
+    const prog = Math.min(1, Math.abs(spin) / TAU);
+    ctx.save();
+    ctx.translate(0, -108);
+    ctx.globalAlpha = 0.55 * Math.sin(Math.PI * prog);
+    ctx.strokeStyle = c.accent || '#FFE45C';
+    ctx.lineWidth = 10;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      const radius = 84 + i * 14;
+      const a0 = spin * 1.15 + i * 1.3;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, a0, a0 + 0.55);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  ctx.scale(c.scale * (1 + sq), c.scale * (1 - sq));
+  ctx.translate(0, -106);
+  ctx.rotate(spin);
+  ctx.translate(0, 106);
+  ctx.translate(sway + dx, -bounce);
   ctx.translate(0, -105);
-  ctx.rotate(tilt);
+  ctx.rotate(tilt + mt);
   ctx.translate(0, 105);
   fn();
   ctx.restore();
@@ -609,6 +638,10 @@ function goldHoops(ctx) {
 
 export function drawDiscoChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
+  const m = c.motion || {};
+  const kickL = m.kickL || 0;
+  const kickR = m.kickR || 0;
+  const energy = m.energy || 0;
   const suits = ['#FF4FA3', '#FF8A3D', '#38D6FF', '#B7FF3C'];
   const lapels = ['#FFE45C', '#FFE45C', '#FF4FA3', '#FF4FA3'];
   const hairs = ['#3A1E2E', '#B5482A', '#5A2A1A', '#2B1A3A'];
@@ -617,15 +650,15 @@ export function drawDiscoChar(ctx, c) {
   const lapel = lapels[roleIndex % 4];
   const hair = hairs[roleIndex % 4];
   const hk = kinds[roleIndex % 4];
-  const chorus = smooth(0.62, 0.7, u);
-  const sway = Math.sin(beat * Math.PI * 0.5) * (8 + 5 * chorus);
+  const chorus = Math.max(smooth(0.62, 0.7, u), energy * 0.85);
+  const sway = Math.sin(beat * Math.PI * 0.5) * (8 + 5 * chorus) + Math.sin(beat * Math.PI * 2 + roleIndex * 0.7) * 5 * energy;
   const bounce = Math.abs(Math.sin(beat * Math.PI)) * (7 + 8 * chorus);
-  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.45) * (0.055 + 0.035 * chorus);
+  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.45) * (0.055 + 0.04 * chorus);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
-    const kick = Math.max(0, Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.9)) * (5 + 10 * chorus);
-    const footL = [-30, roleIndex % 2 === 1 ? -kick : 0];
-    const footR = [30, roleIndex % 2 === 0 ? -kick : 0];
+    const kick = Math.max(0, Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.9)) * (5 + 12 * chorus);
+    const footL = [-30 - kickL * 72, -(roleIndex % 2 === 1 ? kick : 0) - kickL * 60];
+    const footR = [30 + kickR * 72, -(roleIndex % 2 === 0 ? kick : 0) - kickR * 60];
     const shoe = { style: 'platform', upper: '#FFF6E9', sole: '#2B1445', accent: lapel };
     flaredLeg(ctx, -1, { footX: footL[0], footY: footL[1], color: suit, stripe: lapel, shoe });
     flaredLeg(ctx, 1, { footX: footR[0], footY: footR[1], color: suit, stripe: lapel, shoe });
@@ -656,14 +689,14 @@ export function drawDiscoChar(ctx, c) {
 
     let handL;
     let handR;
-    if (chorus > 0.55) {
-      const a = Math.sin(beat * Math.PI + roleIndex * 0.4);
-      handL = [-(96 + 16 * a), -302 + 15 * a * (roleIndex % 2 ? -1 : 1)];
-      handR = [96 - 16 * a, -302 - 15 * a * (roleIndex % 2 ? -1 : 1)];
-    } else {
-      const flip = (Math.floor(beat / 2) + roleIndex) % 2 === 0 ? 1 : -1;
-      const up = [flip * 130, -312 + Math.sin(beat * Math.PI) * 6];
-      const hip = [-flip * 68, -118];
+    const fast = Math.sin(beat * Math.PI * 2);
+    if (chorus > 0.55 || m.pose === 'finale') {
+      handL = [-(96 + 18 * Math.sin(beat * Math.PI + roleIndex * 0.4)), -310 + 24 * fast];
+      handR = [96 + 18 * Math.sin(beat * Math.PI + roleIndex * 0.4 + 1.3), -310 - 24 * fast];
+    } else if (m.pose === 'travel') {
+      const flip = (Math.floor(beat * 2) + roleIndex) % 2 === 0 ? 1 : -1;
+      const up = [flip * 130, -320 + 10 * fast];
+      const hip = [-flip * 66, -122];
       if (flip > 0) {
         handR = up;
         handL = hip;
@@ -671,6 +704,20 @@ export function drawDiscoChar(ctx, c) {
         handL = up;
         handR = hip;
       }
+    } else if ((Math.floor(beat / 2) + roleIndex) % 2 === 0) {
+      const flip = (Math.floor(beat / 2) + roleIndex) % 4 === 0 ? 1 : -1;
+      const up = [flip * 130, -316 + Math.sin(beat * Math.PI) * 8];
+      const hip = [-flip * 66, -120];
+      if (flip > 0) {
+        handR = up;
+        handL = hip;
+      } else {
+        handL = up;
+        handR = hip;
+      }
+    } else {
+      handL = [-98, -308 + 18 * fast];
+      handR = [98, -308 - 18 * fast];
     }
     drawArm(ctx, -1, handL[0], handL[1], { sleeve: suit, w: 26, bend: handL[1] < -220 ? -1 : 1 });
     drawArm(ctx, 1, handR[0], handR[1], { sleeve: suit, w: 26, bend: handR[1] < -220 ? 1 : -1 });
@@ -681,6 +728,10 @@ export function drawDiscoChar(ctx, c) {
 
 export function drawHolidayChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
+  const m = c.motion || {};
+  const kickL = m.kickL || 0;
+  const kickR = m.kickR || 0;
+  const energy = m.energy || 0;
   const palettes = [
     { sweater: '#D7263D', trim: '#FFF6E9', pants: '#1E7A55', hatColor: '#D7263D', hat: 'santa', accent: '#FFE45C', hair: '#4A2A1A', hk: 'bun' },
     { sweater: '#1E8F5B', trim: '#FFF6E9', pants: '#7A1F2B', hatColor: '#1E8F5B', hat: 'elf', accent: '#FFE45C', hair: '#B9833C', hk: 'shag' },
@@ -688,15 +739,16 @@ export function drawHolidayChar(ctx, c) {
     { sweater: '#EFE6D2', trim: '#D7263D', pants: '#1D3557', hatColor: '#1E8F5B', hat: 'elf', accent: '#FFE45C', hair: '#2A1A1A', hk: 'curly' },
   ];
   const p = palettes[roleIndex % 4];
-  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.35) * 10;
-  const bounce = Math.abs(Math.sin(beat * Math.PI)) * 8;
-  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.35) * 0.06;
-  const chorus = smooth(0.62, 0.7, u);
+  const chorus = Math.max(smooth(0.62, 0.7, u), energy * 0.85);
+  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.35) * (10 + 5 * chorus) + Math.sin(beat * Math.PI * 2 + roleIndex * 0.7) * 4 * energy;
+  const bounce = Math.abs(Math.sin(beat * Math.PI)) * (8 + 5 * chorus);
+  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.35) * (0.06 + 0.035 * chorus);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
-    const kick = Math.max(0, Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.8)) * (10 + 8 * chorus);
-    const footL = [-29 - Math.sin(beat * Math.PI * 0.5 + roleIndex) * 5, roleIndex % 2 === 0 ? -kick : 0];
-    const footR = [29 - Math.sin(beat * Math.PI * 0.5 + roleIndex) * 5, roleIndex % 2 === 1 ? -kick : 0];
+    const kick = Math.max(0, Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.8)) * (10 + 10 * chorus);
+    const step = Math.sin(beat * Math.PI * 0.5 + roleIndex) * (5 + 4 * chorus);
+    const footL = [-29 - step - kickL * 66, -(roleIndex % 2 === 0 ? kick : 0) - kickL * 56];
+    const footR = [29 - step + kickR * 66, -(roleIndex % 2 === 1 ? kick : 0) - kickR * 56];
     const shoe = { style: 'elf', upper: '#4A2B18', sole: INK, accent: p.accent };
     straightLeg(ctx, -1, { footX: footL[0], footY: footL[1], color: p.pants, shoe, cuff: p.trim });
     straightLeg(ctx, 1, { footX: footR[0], footY: footR[1], color: p.pants, shoe, cuff: p.trim });
@@ -737,29 +789,34 @@ export function drawHolidayChar(ctx, c) {
     if (p.hat === 'santa') hatSanta(ctx, p.hatColor);
     else hatElf(ctx, p.hatColor, p.trim);
 
-    const wave = Math.sin(beat * Math.PI + roleIndex * 0.6);
-    let handL = [-102, -300 + 16 * wave];
-    let handR = [102, -300 - 16 * wave];
+    const finale = m.pose === 'finale' || chorus > 0.7;
+    const wave = Math.sin(beat * Math.PI * (finale ? 2 : 1) + roleIndex * 0.6);
+    const boost = finale ? 22 : 10 * energy;
+    let handL = [-102 - boost, -300 - boost + (16 + 8 * energy) * wave];
+    let handR = [102 + boost, -300 - boost - (16 + 8 * energy) * wave];
     let prop = null;
 
     if (roleIndex === 0) {
-      handL = [-60, -148 + 4 * Math.abs(wave)];
-      handR = [104 + 6 * wave, -300 + 14 * wave];
+      const hoist = finale ? Math.max(0, Math.sin(beat * Math.PI * 2)) * 78 : 0;
+      handL = [-58, -150 - hoist + 4 * Math.abs(wave)];
+      handR = [108 + 8 * wave, -304 - boost + 16 * wave];
       prop = 'cake';
     } else if (roleIndex === 1) {
-      handL = [-104 - 6 * wave, -300 + 14 * wave];
-      handR = [58, -150 - 4 * Math.abs(wave)];
+      const hoist = finale ? Math.max(0, Math.sin(beat * Math.PI * 2 + 1)) * 68 : 0;
+      handL = [-108 - 8 * wave, -304 - boost + 14 * wave];
+      handR = [58, -150 - hoist - 4 * Math.abs(wave)];
       prop = 'gift';
     } else if (roleIndex === 3) {
-      handL = [-58, -146];
-      handR = [104 - 6 * wave, -300 - 14 * wave];
+      const hoist = finale ? Math.max(0, Math.sin(beat * Math.PI * 2 + 2)) * 80 : 0;
+      handL = [-58, -146 - hoist + 4 * Math.abs(wave)];
+      handR = [108 - 8 * wave, -304 - boost - 14 * wave];
       prop = 'mug';
     }
 
     const aL = drawArm(ctx, -1, handL[0], handL[1], { sleeve: p.sweater, w: 27, bend: handL[1] < -220 ? -1 : 1 });
     const aR = drawArm(ctx, 1, handR[0], handR[1], { sleeve: p.sweater, w: 27, bend: handR[1] < -220 ? 1 : -1 });
-    if (prop === 'cake') drawCakeSlice(ctx, aL.hand[0], aL.hand[1] - 16, { scale: 0.92, rot: 0.04 });
-    if (prop === 'gift') drawGift(ctx, aR.hand[0], aR.hand[1] - 16, { scale: 0.9, color: '#D7263D', ribbon: '#FFE45C', rot: 0.05 });
+    if (prop === 'cake') drawCakeSlice(ctx, aL.hand[0], aL.hand[1] - 16, { scale: 0.92, rot: 0.04 + 0.05 * wave });
+    if (prop === 'gift') drawGift(ctx, aR.hand[0], aR.hand[1] - 16, { scale: 0.9, color: '#D7263D', ribbon: '#FFE45C', rot: 0.05 - 0.07 * wave });
     if (prop === 'mug') drawMug(ctx, aL.hand[0], aL.hand[1] - 8, { color: '#FFF6E9', accent: '#D7263D' });
   });
 }
@@ -768,15 +825,25 @@ export function drawHolidayChar(ctx, c) {
 
 export function drawOfficeChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
-  const bounce = Math.abs(Math.sin(beat * Math.PI)) * 7;
-  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * 6;
-  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * 0.045;
+  const m = c.motion || {};
+  const kickL = m.kickL || 0;
+  const kickR = m.kickR || 0;
+  const energy = m.energy || 0;
+  const chorus = Math.max(smooth(0.62, 0.7, u), energy);
+  const bounce = Math.abs(Math.sin(beat * Math.PI)) * (7 + 4 * chorus);
+  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (6 + 4 * chorus) + Math.sin(beat * Math.PI * 2 + roleIndex * 0.6) * 3 * energy;
+  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (0.045 + 0.03 * chorus);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
+    const alt = Math.sin(beat * Math.PI + roleIndex * 0.7);
+    const stepL = Math.max(0, alt);
+    const stepR = Math.max(0, -alt);
+    const footL = { x: -28 - stepL * 12 - kickL * 64, y: -stepL * 10 - kickL * 56 };
+    const footR = { x: 28 + stepR * 12 + kickR * 64, y: -stepR * 10 - kickR * 56 };
     if (roleIndex === 0) {
       // Office party VIP
-      straightLeg(ctx, -1, { footX: -28, footY: 0, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
-      straightLeg(ctx, 1, { footX: 28, footY: 0, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
+      straightLeg(ctx, -1, { footX: footL.x, footY: footL.y, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
+      straightLeg(ctx, 1, { footX: footR.x, footY: footR.y, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
       drawTorsoShape(ctx, '#FF4FA3', { topHalf: 51, waistHalf: 42 });
       pathPoly(ctx, [[-18, -203], [0, -152], [18, -203]], CREAM, INK, 5);
       pathPoly(ctx, [[-22, -205], [-48, -198], [-12, -150], [-1, -168]], '#FFD84D', INK, 5);
@@ -797,14 +864,16 @@ export function drawOfficeChar(ctx, c) {
       hairFront(ctx, 'bun', '#2B1A2A');
       hatParty(ctx, '#38D6FF', '#FFE45C');
 
-      const wave = Math.sin(beat * Math.PI);
-      const aL = drawArm(ctx, -1, -58, -148 + 4 * Math.abs(wave), { sleeve: '#FF4FA3', w: 26, bend: 1 });
-      drawArm(ctx, 1, 104 + 6 * wave, -300 + 14 * wave, { sleeve: '#FF4FA3', w: 26, bend: 1 });
-      drawCakeSlice(ctx, aL.hand[0], aL.hand[1] - 15, { scale: 0.92, rot: 0.04 });
+      const finale = m.pose === 'finale';
+      const wave = Math.sin(beat * Math.PI * (finale ? 2 : 1));
+      const hoist = finale ? Math.max(0, Math.sin(beat * Math.PI)) * 86 : 0;
+      const aL = drawArm(ctx, -1, -58, -148 - hoist + 4 * Math.abs(wave), { sleeve: '#FF4FA3', w: 26, bend: 1 });
+      drawArm(ctx, 1, 104 + 8 * wave, -300 - 22 * chorus + 18 * wave, { sleeve: '#FF4FA3', w: 26, bend: 1 });
+      drawCakeSlice(ctx, aL.hand[0], aL.hand[1] - 15, { scale: 0.92, rot: 0.04 + 0.05 * wave });
     } else if (roleIndex === 1) {
       // Spreadsheet Goblin
-      straightLeg(ctx, -1, { footX: -28, footY: 0, color: '#3B3F5C', shoe: { style: 'dress', upper: '#5A2D1A', sole: '#1B0F12', accent: '#F4B942' } });
-      straightLeg(ctx, 1, { footX: 28, footY: 0, color: '#3B3F5C', shoe: { style: 'dress', upper: '#5A2D1A', sole: '#1B0F12', accent: '#F4B942' } });
+      straightLeg(ctx, -1, { footX: footL.x, footY: footL.y, color: '#3B3F5C', shoe: { style: 'dress', upper: '#5A2D1A', sole: '#1B0F12', accent: '#F4B942' } });
+      straightLeg(ctx, 1, { footX: footR.x, footY: footR.y, color: '#3B3F5C', shoe: { style: 'dress', upper: '#5A2D1A', sole: '#1B0F12', accent: '#F4B942' } });
       drawTorsoShape(ctx, '#F4B942', { topHalf: 52, waistHalf: 43 });
       // shirt sleeves are cream on arms, vest body is gold
       pathPoly(ctx, [[-19, -203], [0, -160], [19, -203]], CREAM, INK, 5);
@@ -836,14 +905,17 @@ export function drawOfficeChar(ctx, c) {
       drawFace(ctx, img, CREAM);
       hairFront(ctx, 'shag', '#7A4A22');
 
-      const bob = Math.abs(Math.sin(beat * Math.PI));
-      const aR = drawArm(ctx, 1, 58, -150 - 5 * bob, { sleeve: CREAM, w: 26, bend: 1 });
-      drawArm(ctx, -1, -66, -118, { sleeve: CREAM, w: 26, bend: 1 });
+      const finale = m.pose === 'finale';
+      const bob = Math.abs(Math.sin(beat * Math.PI * (finale ? 2 : 1)));
+      const hoist = finale ? Math.max(0, Math.sin(beat * Math.PI * 2)) * 88 : 0;
+      const freeUp = finale ? Math.max(0, Math.sin(beat * Math.PI * 2 + 1)) * 150 : 0;
+      const aR = drawArm(ctx, 1, 58, -150 - hoist - 5 * bob, { sleeve: CREAM, w: 26, bend: 1 });
+      drawArm(ctx, -1, -66 - 8 * chorus, -118 - freeUp - 10 * energy, { sleeve: CREAM, w: 26, bend: 1 });
       drawMug(ctx, aR.hand[0], aR.hand[1] - 8, { color: '#FFF6E9', accent: '#E63946' });
     } else {
       // HR on Drums
-      straightLeg(ctx, -1, { footX: -28, footY: 0, color: '#3A355C', shoe: { style: 'dress', upper: '#282347', sole: '#0E0B20', accent: '#2FB7A8' } });
-      straightLeg(ctx, 1, { footX: 28, footY: 0, color: '#3A355C', shoe: { style: 'dress', upper: '#282347', sole: '#0E0B20', accent: '#2FB7A8' } });
+      straightLeg(ctx, -1, { footX: footL.x, footY: footL.y, color: '#3A355C', shoe: { style: 'dress', upper: '#282347', sole: '#0E0B20', accent: '#2FB7A8' } });
+      straightLeg(ctx, 1, { footX: footR.x, footY: footR.y, color: '#3A355C', shoe: { style: 'dress', upper: '#282347', sole: '#0E0B20', accent: '#2FB7A8' } });
       drawTorsoShape(ctx, '#2FB7A8', { topHalf: 51, waistHalf: 43 });
       pathPoly(ctx, [[-19, -203], [0, -160], [19, -203]], CREAM, INK, 5);
       // bow tie
@@ -872,13 +944,15 @@ export function drawOfficeChar(ctx, c) {
       headset(ctx);
 
       // Snare + flailing sticks
-      const hitA = Math.abs(Math.sin(beat * Math.PI));
-      const hitB = Math.abs(Math.cos(beat * Math.PI));
-      drawSnare(ctx, 0, -106, { hit: Math.max(hitA, hitB) * 0.8, b: '#FF4FA3' });
-      const aL = drawArm(ctx, -1, -28, -156 - 14 * hitA, { sleeve: '#2FB7A8', w: 25, bend: 1 });
-      const aR = drawArm(ctx, 1, 28, -156 - 14 * hitB, { sleeve: '#2FB7A8', w: 25, bend: -1 });
-      drawStick(ctx, aL.hand[0], aL.hand[1], 1.1, 52);
-      drawStick(ctx, aR.hand[0], aR.hand[1], 2.04, 52);
+      const finale = m.pose === 'finale';
+      const hitA = Math.abs(Math.sin(beat * Math.PI * (finale ? 2 : 1)));
+      const hitB = Math.abs(Math.cos(beat * Math.PI * (finale ? 2 : 1)));
+      const lift = 12 + 12 * chorus;
+      drawSnare(ctx, 0, -106, { hit: Math.max(hitA, hitB) * 0.86, b: '#FF4FA3' });
+      const aL = drawArm(ctx, -1, -28, -156 - lift * hitA, { sleeve: '#2FB7A8', w: 25, bend: 1 });
+      const aR = drawArm(ctx, 1, 28, -156 - lift * hitB, { sleeve: '#2FB7A8', w: 25, bend: -1 });
+      drawStick(ctx, aL.hand[0], aL.hand[1], 1.1 + 0.35 * Math.sin(beat * Math.PI), 52);
+      drawStick(ctx, aR.hand[0], aR.hand[1], 2.04 - 0.35 * Math.cos(beat * Math.PI), 52);
     }
   });
 }
@@ -887,6 +961,10 @@ export function drawOfficeChar(ctx, c) {
 
 export function drawFunkChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
+  const m = c.motion || {};
+  const kickL = m.kickL || 0;
+  const kickR = m.kickR || 0;
+  const energy = m.energy || 0;
   const palettes = [
     { hoodie: '#D7FF3F', trim: '#1A1026', pants: '#24203A', stripe: '#D7FF3F', pocket: '#B8E62E', shoe: '#FFF6E9', sole: '#FF4FA3', hair: '#2A1A1A', hk: 'curly', hat: 'bucket', hatColor: '#FF4FA3', band: CREAM },
     { hoodie: '#FF4FA3', trim: '#FFF6E9', pants: '#1E1B30', stripe: '#FF4FA3', pocket: '#E0358A', shoe: '#FFF6E9', sole: '#38D6FF', hair: '#5A321A', hk: 'shag', hat: 'cap', hatColor: '#38D6FF' },
@@ -894,15 +972,16 @@ export function drawFunkChar(ctx, c) {
     { hoodie: '#FF8A3D', trim: '#FFF6E9', pants: '#2A2140', stripe: '#D7FF3F', pocket: '#E6722A', shoe: '#FFF6E9', sole: '#B69CFF', hair: '#3A1A2A', hk: 'fro', hat: 'bonnet', hatColor: '#B69CFF' },
   ];
   const p = palettes[roleIndex % 4];
-  const drop = smooth(0.68, 0.73, u);
+  const drop = Math.max(smooth(0.68, 0.73, u), energy);
   const bounce = Math.abs(Math.sin(beat * Math.PI + roleIndex * 0.25)) * (11 + 5 * drop);
-  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (9 + 3 * drop);
-  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (0.065 + 0.03 * drop);
+  const sway = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (9 + 5 * drop) + Math.sin(beat * Math.PI * 2 + roleIndex * 0.5) * 4 * energy;
+  const tilt = Math.sin(beat * Math.PI * 0.5 + roleIndex * 0.4) * (0.065 + 0.035 * drop);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
-    const tap = Math.max(0, Math.sin(beat * Math.PI + roleIndex * 0.9)) * 8;
-    const footL = [-38, roleIndex % 2 === 1 ? -tap : 0];
-    const footR = [38, roleIndex % 2 === 0 ? -tap : 0];
+    const tapL = Math.max(0, Math.sin(beat * Math.PI + roleIndex * 0.9)) * (8 + 4 * drop);
+    const tapR = Math.max(0, -Math.sin(beat * Math.PI + roleIndex * 0.9)) * (8 + 4 * drop);
+    const footL = [-38 - kickL * 68, -tapL - kickL * 58];
+    const footR = [38 + kickR * 68, -tapR - kickR * 58];
     const shoe = { style: 'chunky', upper: p.shoe, sole: p.sole, accent: p.hoodie };
     baggyLeg(ctx, -1, { footX: footL[0], footY: footL[1], color: p.pants, stripe: p.stripe, pocket: p.pocket, shoe });
     baggyLeg(ctx, 1, { footX: footR[0], footY: footR[1], color: p.pants, stripe: p.stripe, pocket: p.pocket, shoe });
@@ -954,27 +1033,26 @@ export function drawFunkChar(ctx, c) {
     else if (p.hat === 'beanie') hatBeanie(ctx, p.hatColor, CREAM, p.hoodie);
     else satinBonnet(ctx, p.hatColor);
 
-    if (roleIndex === 0 || roleIndex === 2) {
-      const flip = (Math.floor(beat) + roleIndex) % 2 === 0 ? 1 : -1;
-      const up = [flip * 128, -296 + 8 * Math.sin(beat * Math.PI)];
-      const down = [-flip * 74, -112];
-      if (flip > 0) {
-        drawArm(ctx, 1, up[0], up[1], { sleeve: p.hoodie, w: 29, bend: 1, gloveR: 17 });
-        drawArm(ctx, -1, down[0], down[1], { sleeve: p.hoodie, w: 29, bend: 1, gloveR: 17 });
-      } else {
-        drawArm(ctx, -1, up[0], up[1], { sleeve: p.hoodie, w: 29, bend: -1, gloveR: 17 });
-        drawArm(ctx, 1, down[0], down[1], { sleeve: p.hoodie, w: 29, bend: -1, gloveR: 17 });
-      }
+    const finale = m.pose === 'finale';
+    const pump = Math.sin(beat * Math.PI + roleIndex);
+    const big = finale ? 1.55 : 1;
+    if (roleIndex === 0) {
+      // Raise-the-roof both arms, with extra bounce in the finale.
+      const pump2 = Math.sin(beat * Math.PI * (finale ? 2 : 1));
+      drawArm(ctx, -1, -102 + 14 * pump, -306 - 16 * (drop + 0.25) + 20 * pump2 * big, { sleeve: p.hoodie, w: 29, bend: -1, gloveR: 17 });
+      drawArm(ctx, 1, 102 + 14 * pump, -306 - 16 * (drop + 0.25) - 20 * pump2 * big, { sleeve: p.hoodie, w: 29, bend: 1, gloveR: 17 });
+    } else if (roleIndex === 2) {
+      // Cowbell and drumstick.
+      const aL = drawArm(ctx, -1, -100 + 10 * pump, -298 - 24 * Math.abs(pump), { sleeve: p.hoodie, w: 29, bend: -1, gloveR: 17 });
+      const aR = drawArm(ctx, 1, 100 - 10 * pump, -304 + 20 * pump * big, { sleeve: p.hoodie, w: 29, bend: 1, gloveR: 17 });
+      drawCowbellProp(ctx, aL.hand[0] - 8, aL.hand[1] - 12, { rot: -0.25 + 0.35 * pump, scale: 0.82 });
+      drawStick(ctx, aR.hand[0], aR.hand[1], 2.3 + 0.6 * Math.sin(beat * Math.PI), 38);
     } else {
-      const pump = Math.sin(beat * Math.PI + roleIndex);
-      const aL = drawArm(ctx, -1, -94, -246 + 34 * pump, { sleeve: p.hoodie, w: 29, gloveR: 17 });
-      const aR = drawArm(ctx, 1, 94, -246 - 34 * pump, { sleeve: p.hoodie, w: 29, gloveR: 17 });
-      if (roleIndex === 2) {
-        drawCowbellProp(ctx, aL.hand[0] - 8, aL.hand[1] - 12, { rot: -0.25, scale: 0.82 });
-        drawStick(ctx, aR.hand[0], aR.hand[1], 2.3 + 0.4 * Math.sin(beat * Math.PI), 38);
-      } else {
-        drawSpoon(ctx, aR.hand[0] + 4, aR.hand[1] - 6, { rot: 0.35 + 0.15 * pump, scale: 0.9 });
-      }
+      // Two spoons conducting the party.
+      const aL = drawArm(ctx, -1, -98, -258 + 42 * pump * big, { sleeve: p.hoodie, w: 29, gloveR: 17 });
+      const aR = drawArm(ctx, 1, 98, -258 - 42 * pump * big, { sleeve: p.hoodie, w: 29, gloveR: 17 });
+      drawSpoon(ctx, aL.hand[0] - 4, aL.hand[1] - 6, { rot: -0.35 - 0.15 * pump, scale: 0.9 });
+      drawSpoon(ctx, aR.hand[0] + 4, aR.hand[1] - 6, { rot: 0.35 + 0.15 * pump, scale: 0.9 });
     }
   });
 }
@@ -983,10 +1061,12 @@ export function drawFunkChar(ctx, c) {
 
 export function drawNocturneChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
-  const drop = smooth(0.48, 0.54, u);
-  const sway = Math.sin(beat * 0.6 + roleIndex * 0.8) * 6;
+  const m = c.motion || {};
+  const energy = m.energy || 0;
+  const drop = Math.max(smooth(0.48, 0.54, u), energy * 0.85);
+  const sway = Math.sin(beat * 0.6 + roleIndex * 0.8) * (6 + 5 * drop);
   const bounce = Math.abs(Math.sin(beat * 0.75 + roleIndex * 0.5)) * (4 + 10 * drop);
-  const tilt = Math.sin(beat * 0.6 + roleIndex * 0.6) * (0.035 + 0.03 * drop);
+  const tilt = Math.sin(beat * 0.6 + roleIndex * 0.6) * (0.035 + 0.035 * drop);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
     if (roleIndex === 0) {
@@ -1045,11 +1125,15 @@ export function drawNocturneChar(ctx, c) {
       hairFront(ctx, 'updo', '#2A1626');
       hatTiara(ctx, '#55E6FF');
 
-      // Arms: fork held high, other hand flung to forehead
-      const wob = Math.sin(beat * 1.1);
-      const aL = drawArm(ctx, -1, -112 + 8 * wob, -302 + 9 * wob, { sleeve: gown, w: 27, bend: -1 });
-      drawArm(ctx, 1, 48 + 3 * wob, -310, { sleeve: gown, w: 27, bend: 1 });
-      drawFork(ctx, aL.hand[0] - 2, aL.hand[1] - 22, { rot: -0.18 + 0.06 * wob, scale: 1.02 });
+      // Arms: fork held high; other hand alternates between forehead and hip,
+      // then grabs a second fork for the finale.
+      const finale = m.pose === 'finale' || drop > 0.82;
+      const wob = Math.sin(beat * (finale ? 1.8 : 1.1));
+      const aL = drawArm(ctx, -1, -114 + 12 * wob, -304 + 12 * wob, { sleeve: gown, w: 27, bend: -1 });
+      const rightY = finale ? -302 - 14 * wob : (Math.floor(beat / 2) % 2 === 0 ? -312 : -128);
+      const aR = drawArm(ctx, 1, 52 + (finale ? 16 * wob : 2), rightY, { sleeve: gown, w: 27, bend: 1 });
+      drawFork(ctx, aL.hand[0] - 2, aL.hand[1] - 22, { rot: -0.18 + 0.1 * wob, scale: 1.02 });
+      if (finale) drawFork(ctx, aR.hand[0] + 2, aR.hand[1] - 20, { rot: 0.2 - 0.1 * wob, scale: 0.98 });
     } else {
       // Hungry Witness in an emerald robe
       const robe = '#1F6F5C';
@@ -1093,11 +1177,13 @@ export function drawNocturneChar(ctx, c) {
       hairFront(ctx, 'bedhead', '#4A3A44');
       sleepMask(ctx, '#7C5CFF');
 
-      const wob = Math.sin(beat * 1.1 + 1.2);
-      const aL = drawArm(ctx, -1, -100 + 8 * wob, -244 - 8 * wob, { sleeve: robe, w: 28, bend: -1 });
-      const aR = drawArm(ctx, 1, 108 - 8 * wob, -292 + 9 * wob, { sleeve: robe, w: 28, bend: 1 });
-      drawFork(ctx, aL.hand[0] - 2, aL.hand[1] - 14, { rot: 0.55 + 0.08 * wob, scale: 0.9 });
-      drawFork(ctx, aR.hand[0] - 2, aR.hand[1] - 22, { rot: -0.25 - 0.06 * wob, scale: 0.98 });
+      const finale = m.pose === 'finale' || drop > 0.82;
+      const wob = Math.sin(beat * (finale ? 1.8 : 1.1) + 1.2);
+      const lift = finale ? 26 : 0;
+      const aL = drawArm(ctx, -1, -102 + 12 * wob, -252 - lift - 16 * wob, { sleeve: robe, w: 28, bend: -1 });
+      const aR = drawArm(ctx, 1, 108 - 12 * wob, -286 - lift * 0.6 + 20 * wob, { sleeve: robe, w: 28, bend: 1 });
+      drawFork(ctx, aL.hand[0] - 2, aL.hand[1] - 14, { rot: 0.45 + 0.14 * wob, scale: 0.9 });
+      drawFork(ctx, aR.hand[0] - 2, aR.hand[1] - 22, { rot: -0.25 - 0.12 * wob, scale: 0.98 });
     }
   });
 }
@@ -1106,6 +1192,10 @@ export function drawNocturneChar(ctx, c) {
 
 export function drawSaxChar(ctx, c) {
   const { img, beat, u, roleIndex } = c;
+  const m = c.motion || {};
+  const kickL = m.kickL || 0;
+  const kickR = m.kickR || 0;
+  const energy = m.energy || 0;
   const palettes = [
     { suit: '#FF4F5E', pants: '#D7374B', lapel: '#FFD84D', hat: 'fedora', hatColor: '#FFF6E9', band: '#FF4F5E', hair: '#2B1A1A', hk: 'shag', shoe: '#FFF6E9', tie: '#2A1638' },
     { suit: '#FFC83D', pants: '#DBA518', lapel: '#2A1638', hat: 'headband', hatColor: '#2ED3C6', hair: '#6B3F1D', hk: 'fro', shoe: '#FFF6E9', tie: '#2A1638' },
@@ -1114,22 +1204,22 @@ export function drawSaxChar(ctx, c) {
     { suit: '#D7FF3F', pants: '#B3DC28', lapel: '#FF4FA3', hat: 'beanie', hatColor: '#FF4FA3', hair: '#2B1A2A', hk: 'curly', shoe: '#FFF6E9', tie: '#FF4FA3' },
   ];
   const p = palettes[roleIndex % 5];
-  const chorus = smooth(0.62, 0.7, u);
+  const chorus = Math.max(smooth(0.62, 0.7, u), energy * 0.85);
   const groove = Math.sin(beat * Math.PI * 0.5 + (roleIndex - 2) * 0.16);
-  const bounce = Math.abs(Math.sin(beat * Math.PI + roleIndex * 0.16)) * (8 + 5 * chorus);
-  const sway = groove * (8 + 4 * chorus);
-  const tilt = groove * (0.06 + 0.035 * chorus);
+  const bounce = Math.abs(Math.sin(beat * Math.PI + roleIndex * 0.16)) * (8 + 7 * chorus);
+  const sway = groove * (8 + 6 * chorus) + Math.sin(beat * Math.PI * 2 + roleIndex * 0.5) * 4 * energy;
+  const tilt = groove * (0.06 + 0.045 * chorus);
   const tiny = roleIndex === 4;
   const saxScale = tiny ? 0.8 : 1;
-  const pump = Math.sin(beat * Math.PI + roleIndex * 0.2) * (4 + 2 * chorus) + (tiny ? 12 : 0);
-  const saxRot = -0.04 + groove * 0.05;
+  const pump = Math.sin(beat * Math.PI + roleIndex * 0.2) * (5 + 3 * chorus + 3 * energy) + (tiny ? 12 : 0) + (m.pose === 'finale' ? 6 : 0);
+  const saxRot = -0.04 + groove * (0.05 + 0.03 * energy);
 
   withBody(ctx, c, bounce, tilt, sway, () => {
-    const tapL = Math.max(0, -Math.sin(beat * Math.PI + roleIndex * 0.3)) * 7;
-    const tapR = Math.max(0, Math.sin(beat * Math.PI + roleIndex * 0.3)) * 7;
+    const tapL = Math.max(0, -Math.sin(beat * Math.PI + roleIndex * 0.3)) * (7 + 4 * chorus);
+    const tapR = Math.max(0, Math.sin(beat * Math.PI + roleIndex * 0.3)) * (7 + 4 * chorus);
     const shoe = { style: 'platform', upper: p.shoe, sole: '#2A1638', accent: p.suit };
-    flaredLeg(ctx, -1, { footX: -29, footY: -tapL, color: p.pants, stripe: CREAM, shoe });
-    flaredLeg(ctx, 1, { footX: 29, footY: -tapR, color: p.pants, stripe: CREAM, shoe });
+    flaredLeg(ctx, -1, { footX: -29 - kickL * 68, footY: -tapL - kickL * 56, color: p.pants, stripe: CREAM, shoe });
+    flaredLeg(ctx, 1, { footX: 29 + kickR * 68, footY: -tapR - kickR * 56, color: p.pants, stripe: CREAM, shoe });
 
     drawTorsoShape(ctx, p.suit, { topHalf: 51, waistHalf: 42, top: -204, bottom: -88 });
     // shirt + tie
@@ -1163,8 +1253,9 @@ export function drawSaxChar(ctx, c) {
     const loY = -140 + (-128 + pump + 140) * saxScale;
     drawArm(ctx, -1, loX - 2, loY + 2, { sleeve: p.suit, w: 25, bend: 1 });
     drawArm(ctx, 1, upX - 2, upY + 2, { sleeve: p.suit, w: 25, bend: -1 });
-    if (chorus > 0.35) {
-      sparkle(ctx, 58 + 12 * Math.sin(beat * 2), -206 + pump, 9 + 3 * Math.abs(Math.sin(beat * 3)), '#FFE45C', 0.8 + 0.2 * Math.sin(beat * 4), beat);
+    if (chorus > 0.35 || m.pose === 'finale') {
+      sparkle(ctx, 58 + 12 * Math.sin(beat * 2), -206 + pump, 10 + 4 * Math.abs(Math.sin(beat * 3)), '#FFE45C', 0.8 + 0.2 * Math.sin(beat * 4), beat);
+      sparkle(ctx, -62 + 10 * Math.cos(beat * 2), -226 - pump * 0.5, 8 + 3 * Math.abs(Math.cos(beat * 3)), '#FFE45C', 0.7 + 0.25 * Math.sin(beat * 5), -beat);
     }
   });
 }

@@ -52,7 +52,7 @@ export const TEMPLATES = [
     accent2: '#55E6FF',
     ink: '#1B0B3A',
     emoji: '🪩',
-    posterAt: 0.56,
+    posterAt: 0.8,
     endLine: 'From {from}, with festive love.',
     shareCaption: '🪩 {to} is decking the halls in “Deck the Halls” — a classic carol made with JibJab Alternative. Turn it up and pass it on! #DeckTheHalls #JibJabAlternative',
     lines: makeLines([
@@ -90,7 +90,7 @@ export const TEMPLATES = [
     accent2: '#D7FF3F',
     ink: '#0F3B2E',
     emoji: '🔔',
-    posterAt: 0.55,
+    posterAt: 0.8,
     endLine: 'From {from} — dashing through the snow.',
     shareCaption: '🔔 Dashing through the snow, {to} and the crew are ringing in “Jingle Bells” — a classic made with JibJab Alternative. #JingleBells #JibJabAlternative',
     lines: makeLines(
@@ -146,7 +146,7 @@ export const TEMPLATES = [
     accent2: '#55E6FF',
     ink: '#1E2A5A',
     emoji: '🎄',
-    posterAt: 0.56,
+    posterAt: 0.8,
     endLine: 'From {from}, your favorite coworker (probably).',
     shareCaption: '🎄 We wish you a merry Christmas, {to}! The whole office crew is singing “We Wish You a Merry Christmas” — a classic carol made with JibJab Alternative. #WeWishYouAMerryChristmas #JibJabAlternative',
     lines: makeLines([
@@ -184,7 +184,7 @@ export const TEMPLATES = [
     accent2: '#FF4FA3',
     ink: '#0B0918',
     emoji: '✨',
-    posterAt: 0.69,
+    posterAt: 0.8,
     endLine: 'From {from}. Joy levels: maximum.',
     shareCaption: '✨ Joy to the world! {to} and the whole block are bouncing through “Joy to the World” — a classic carol made with JibJab Alternative. #JoyToTheWorld #JibJabAlternative',
     lines: makeLines(
@@ -232,7 +232,7 @@ export const TEMPLATES = [
     accent2: '#FFD84D',
     ink: '#090D24',
     emoji: '🕯️',
-    posterAt: 0.56,
+    posterAt: 0.8,
     endLine: 'From {from}, with love this Christmas.',
     shareCaption: '🕯️ {to} stars in “O Holy Night” — a candlelit classic carol made with JibJab Alternative. #OHolyNight #JibJabAlternative',
     lines: makeLines([
@@ -270,7 +270,7 @@ export const TEMPLATES = [
     accent2: '#FF4FA3',
     ink: '#2A0F3A',
     emoji: '🎷',
-    posterAt: 0.71,
+    posterAt: 0.8,
     endLine: 'From {from}. Turn it up louder.',
     shareCaption: '🎷 {to} just walked in — cue “Angels We Have Heard on High”! Five faces, five saxes, zero chill. Made with JibJab Alternative. #AngelsWeHaveHeardOnHigh #JibJabAlternative',
     lines: makeLines([
