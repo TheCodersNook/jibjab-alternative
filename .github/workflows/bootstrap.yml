@@ -1,0 +1,40 @@
+name: Publish site bundle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bootstrap.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Unpack bundle into repo
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/dl/1797835161.a9a1f5839a7e13d6/wFAwhHzHQ3IM/site-bundle.zip" -o /tmp/site-bundle.zip
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          unzip -q /tmp/site-bundle.zip -d /tmp/bundle
+          rsync -a --delete --exclude '.git' --exclude '.github' /tmp/bundle/ ./
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Bundle matches main; nothing to commit."
+          else
+            git commit -m "Publish CarolCrew AAA refresh bundle"
+            git push origin HEAD:main
+          fi
