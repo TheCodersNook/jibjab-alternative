@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="11" y="13" width="46" height="46" rx="14" fill="#ff4fa3"/>
-  <rect x="7" y="7" width="46" height="46" rx="14" fill="#d7ff3f" stroke="#120a22" stroke-width="4"/>
-  <text x="30" y="37" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="21" letter-spacing="-1" fill="#120a22">JJ!</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CarolCrew">
+  <rect x="8" y="10" width="52" height="52" rx="15" fill="#ff4fa3"/>
+  <rect x="4" y="4" width="52" height="52" rx="15" fill="#d7ff3f" stroke="#120a22" stroke-width="4"/>
+  <text x="30" y="38" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="23" letter-spacing="-1.5" fill="#120a22">CC!</text>
 </svg>

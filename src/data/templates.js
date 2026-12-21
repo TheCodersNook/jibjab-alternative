@@ -54,7 +54,7 @@ export const TEMPLATES = [
     emoji: '🪩',
     posterAt: 0.8,
     endLine: 'From {from}, with festive love.',
-    shareCaption: '🪩 {to} is decking the halls in “Deck the Halls” — a classic carol made with JibJab Alternative. Turn it up and pass it on! #DeckTheHalls #JibJabAlternative',
+    shareCaption: '🪩 {to} is decking the halls in “Deck the Halls” — a classic carol made with CarolCrew. Turn it up and pass it on! #DeckTheHalls #CarolCrew',
     lines: makeLines([
       'Deck the halls with boughs of holly',
       'Fa la la la la, la la la la',
@@ -92,7 +92,7 @@ export const TEMPLATES = [
     emoji: '🔔',
     posterAt: 0.8,
     endLine: 'From {from} — dashing through the snow.',
-    shareCaption: '🔔 Dashing through the snow, {to} and the crew are ringing in “Jingle Bells” — a classic made with JibJab Alternative. #JingleBells #JibJabAlternative',
+    shareCaption: '🔔 Dashing through the snow, {to} and the crew are ringing in “Jingle Bells” — a classic made with CarolCrew. #JingleBells #CarolCrew',
     lines: makeLines(
       [
         'Dashing through the snow',
@@ -148,7 +148,7 @@ export const TEMPLATES = [
     emoji: '🎄',
     posterAt: 0.8,
     endLine: 'From {from}, your favorite coworker (probably).',
-    shareCaption: '🎄 We wish you a merry Christmas, {to}! The whole office crew is singing “We Wish You a Merry Christmas” — a classic carol made with JibJab Alternative. #WeWishYouAMerryChristmas #JibJabAlternative',
+    shareCaption: '🎄 We wish you a merry Christmas, {to}! The whole office crew is singing “We Wish You a Merry Christmas” — a classic carol made with CarolCrew. #WeWishYouAMerryChristmas #CarolCrew',
     lines: makeLines([
       'We wish you a merry Christmas',
       'We wish you a merry Christmas',
@@ -186,7 +186,7 @@ export const TEMPLATES = [
     emoji: '✨',
     posterAt: 0.8,
     endLine: 'From {from}. Joy levels: maximum.',
-    shareCaption: '✨ Joy to the world! {to} and the whole block are bouncing through “Joy to the World” — a classic carol made with JibJab Alternative. #JoyToTheWorld #JibJabAlternative',
+    shareCaption: '✨ Joy to the world! {to} and the whole block are bouncing through “Joy to the World” — a classic carol made with CarolCrew. #JoyToTheWorld #CarolCrew',
     lines: makeLines(
       [
         'Joy to the world! The Lord is come',
@@ -234,7 +234,7 @@ export const TEMPLATES = [
     emoji: '🕯️',
     posterAt: 0.8,
     endLine: 'From {from}, with love this Christmas.',
-    shareCaption: '🕯️ {to} stars in “O Holy Night” — a candlelit classic carol made with JibJab Alternative. #OHolyNight #JibJabAlternative',
+    shareCaption: '🕯️ {to} stars in “O Holy Night” — a candlelit classic carol made with CarolCrew. #OHolyNight #CarolCrew',
     lines: makeLines([
       'O holy night! The stars are brightly shining',
       "It is the night of our dear Savior's birth",
@@ -272,7 +272,7 @@ export const TEMPLATES = [
     emoji: '🎷',
     posterAt: 0.8,
     endLine: 'From {from}. Turn it up louder.',
-    shareCaption: '🎷 {to} just walked in — cue “Angels We Have Heard on High”! Five faces, five saxes, zero chill. Made with JibJab Alternative. #AngelsWeHaveHeardOnHigh #JibJabAlternative',
+    shareCaption: '🎷 {to} just walked in — cue “Angels We Have Heard on High”! Five faces, five saxes, zero chill. Made with CarolCrew. #AngelsWeHaveHeardOnHigh #CarolCrew',
     lines: makeLines([
       'Angels we have heard on high',
       "Sweetly singing o'er the plains",

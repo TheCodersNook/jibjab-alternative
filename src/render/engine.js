@@ -50,6 +50,7 @@ export function renderFrame(ctx, state, uInput) {
   const bpm = BPM_BY_TEMPLATE[template.id] || 120;
   const beat = (tSec * bpm) / 60;
   const tall = mode === 'tall';
+  const preview = !!state.preview;
   const show = getShowState(u);
   const VW = W * (tall ? 1.1 : 1.2);
   const VH = H * (tall ? 1.025 : 1.035);
@@ -69,13 +70,13 @@ export function renderFrame(ctx, state, uInput) {
     const p = show.p;
     drawScenePanel(ctx, state, sceneCtx, show.fromAct, 1, VW, VH, beat, tSec, u, -W * p);
     drawScenePanel(ctx, state, sceneCtx, show.toAct, 0, VW, VH, beat, tSec, u, W * (1 - p));
-    drawTravelSeam(ctx, state, sceneCtx, show.toAct, p);
+    drawTravelSeam(ctx, state, sceneCtx, show.toAct, p, preview);
   } else {
     drawScenePanel(ctx, state, sceneCtx, show.act, show.actU, VW, VH, beat, tSec, u, 0);
-    drawSceneSign(ctx, state, sceneCtx, sceneFor(template.id, show.act), show.act);
+    if (!preview) drawSceneSign(ctx, state, sceneCtx, sceneFor(template.id, show.act), show.act);
     drawShowEffects(ctx, state, sceneCtx, show.act);
   }
-  drawOverlay(ctx, state, sceneCtx);
+  if (!preview) drawOverlay(ctx, state, sceneCtx);
   ctx.restore();
 }
 
@@ -127,7 +128,7 @@ function drawScenePanel(ctx, state, baseCtx, act, actU, VW, VH, beat, tSec, u, o
   ctx.restore();
 }
 
-function drawTravelSeam(ctx, state, sc, toAct, p) {
+function drawTravelSeam(ctx, state, sc, toAct, p, preview = false) {
   const { W, H, template, mode } = state;
   const tall = mode === 'tall';
   const route = sceneFor(template.id, toAct);
@@ -163,6 +164,8 @@ function drawTravelSeam(ctx, state, sc, toAct, p) {
   circle(ctx, 0, 0, rad, CREAM, INK, 6);
   label(ctx, TRAVEL_VEHICLES[template.id] || '🚌', 2, 3, { size: rad * 1.15, align: 'center', font: FONT_BODY });
   ctx.restore();
+
+  if (preview) return;
 
   // NEXT STOP banner, below the badges and above the cast.
   const text = `NEXT STOP: ${route.label.toUpperCase()}`;
@@ -610,7 +613,7 @@ function drawEndCard(ctx, state, sc) {
   ty += 8;
   ctx.font = `700 ${brandSize}px ${FONT_BODY}`;
   ctx.fillStyle = '#6C5580';
-  ctx.fillText(`✦  MADE WITH JIBJAB ALTERNATIVE  ✦`, 0, ty + brandSize * 0.4);
+  ctx.fillText(`✦  MADE WITH CAROLCREW  ✦`, 0, ty + brandSize * 0.4);
   ctx.restore();
 }
 

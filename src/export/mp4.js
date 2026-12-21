@@ -280,5 +280,5 @@ export function slugify(str) {
 
 export function exportFilename(state) {
   const stamp = new Date().toISOString().slice(0, 10);
-  return `jibjab-alt_${slugify(state.template.title)}_${slugify(state.to)}_${stamp}.mp4`;
+  return `carolcrew_${slugify(state.template.title)}_${slugify(state.to)}_${stamp}.mp4`;
 }

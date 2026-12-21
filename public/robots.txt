@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thecodersnook.github.io/jibjab-alternative/sitemap.xml

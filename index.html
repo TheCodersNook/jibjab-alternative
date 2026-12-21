@@ -4,35 +4,73 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#120a22" />
-    <title>JibJab Alternative — Public-domain Christmas carols with your face in them</title>
+    <title>CarolCrew — Put your faces in classic Christmas carols</title>
     <meta
       name="description"
       content="Put up to five faces into six classic Christmas carols, sing along with karaoke lyrics, and export a ready-to-send MP4 in your browser. Free, no sign-up, no uploads."
     />
-    <meta property="og:title" content="JibJab Alternative — Christmas carols with your face in them" />
+    <meta name="author" content="CarolCrew" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://thecodersnook.github.io/jibjab-alternative/" />
+    <meta property="og:site_name" content="CarolCrew" />
+    <meta property="og:title" content="CarolCrew — Put your faces in classic Christmas carols" />
     <meta
       property="og:description"
-      content="Six classic Christmas carols from Wikimedia Commons. Your faces. MP4 export in your browser. No sign-up, no subscription."
+      content="Six classic Christmas carols. Your faces, karaoke lyrics and a real MP4 — made in your browser. Free, no sign-up."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta property="og:url" content="https://thecodersnook.github.io/jibjab-alternative/" />
+    <meta property="og:image" content="https://thecodersnook.github.io/jibjab-alternative/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CarolCrew — put your faces in classic Christmas carols" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CarolCrew — Put your faces in classic Christmas carols" />
+    <meta
+      name="twitter:description"
+      content="Six classic Christmas carols. Your faces, karaoke lyrics and a real MP4 — made in your browser. Free, no sign-up."
     />
+    <meta name="twitter:image" content="https://thecodersnook.github.io/jibjab-alternative/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CarolCrew",
+        "url": "https://thecodersnook.github.io/jibjab-alternative/",
+        "description": "Put your faces into six classic Christmas carols, sing along with karaoke lyrics, and export a ready-to-send MP4 in your browser. Free, no sign-up, no uploads.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript. MP4 export uses WebCodecs and Web Audio.",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Six public-domain Christmas carols with credited recordings",
+          "Up to five faces from photos, selfies or one group photo",
+          "On-device face finding",
+          "Karaoke lyrics and custom dedications",
+          "16:9, 1:1 and 9:16 MP4 export in the browser"
+        ]
+      }
+    </script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body data-view="home">
+    <noscript>
+      <div style="background: #d7ff3f; color: #120a22; padding: 14px 20px; font-family: system-ui, sans-serif; font-weight: 600; text-align: center">
+        CarolCrew needs JavaScript to make videos. Your photos stay on your device.
+      </div>
+    </noscript>
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
 
     <header class="site-header" id="site-header">
       <div class="header-inner">
-        <a class="brand" href="#top" aria-label="JibJab Alternative home">
-          <span class="brand-mark" aria-hidden="true">JJ!</span>
-          <span class="brand-text">JibJab <em>Alternative</em></span>
+        <a class="brand" href="#top" aria-label="CarolCrew home">
+          <span class="brand-mark" aria-hidden="true">CC!</span>
+          <span class="brand-text">Carol<em>Crew</em></span>
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Main navigation">
           <a href="#templates" data-nav-link>Carols</a>
@@ -86,7 +124,7 @@
                   <span class="hero-card-file">deck_the_halls.mp4</span>
                 </div>
                 <div class="hero-screen">
-                  <canvas id="hero-canvas" width="640" height="360" aria-label="Live animated preview of Deck the Halls with the demo cast"></canvas>
+                  <canvas id="hero-canvas" width="1280" height="720" role="img" aria-label="Live animated preview of Deck the Halls with the demo cast"></canvas>
                 </div>
                 <div class="hero-card-foot">
                   <div class="hero-card-meta">
@@ -302,11 +340,11 @@
       </div>
 
       <!-- ══════════════════ STUDIO VIEW ══════════════════ -->
-      <section id="studio-view" class="view studio" hidden aria-label="Chaos Studio video maker">
+      <section id="studio-view" class="view studio" hidden aria-label="CarolCrew Studio video maker">
         <div class="container studio-container">
           <div class="studio-head">
             <div>
-              <p class="kicker lime">THE CHAOS STUDIO</p>
+              <p class="kicker lime">THE CAROLCREW STUDIO</p>
               <h1 class="studio-title">Make your masterpiece.</h1>
             </div>
             <div class="studio-head-actions">
@@ -319,7 +357,7 @@
             <div class="stage-col">
               <div class="stage-shell" id="stage-shell" data-format="landscape">
                 <div class="stage-canvas-wrap">
-                  <canvas id="stage-canvas" width="1280" height="720" aria-label="Video preview"></canvas>
+                  <canvas id="stage-canvas" width="1280" height="720" role="img" aria-label="Video preview"></canvas>
                 </div>
                 <div class="stage-status" id="stage-status" hidden role="status">
                   <span class="spinner" aria-hidden="true"></span><span id="stage-status-text">Warming up the beat…</span>
@@ -327,7 +365,7 @@
                 <span class="stage-format-tag" id="stage-format-tag">16:9 · 1280×720</span>
               </div>
 
-              <div class="transport" aria-label="Playback controls">
+              <div class="transport" role="group" aria-label="Playback controls">
                 <button class="icon-btn" id="btn-restart" type="button" aria-label="Restart video" title="Restart">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V3h5M5.6 7.2A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
@@ -358,7 +396,7 @@
               </div>
             </div>
 
-            <aside class="control-col" aria-label="Video settings">
+            <section class="control-col" aria-label="Video settings">
               <div class="step-tabs" role="tablist" aria-label="Editing steps">
                 <button class="step-tab is-active" role="tab" id="tab-cast" data-step="cast" aria-selected="true" aria-controls="panel-cast" type="button"><span class="step-num">1</span>Cast</button>
                 <button class="step-tab" role="tab" id="tab-song" data-step="song" aria-selected="false" aria-controls="panel-song" type="button"><span class="step-num">2</span>Carol</button>
@@ -439,7 +477,7 @@
                 <span class="save-state" id="save-state"><span aria-hidden="true">●</span> Saved on this device</span>
                 <button class="btn btn-ghost btn-small" id="btn-reset" type="button">Reset</button>
               </div>
-            </aside>
+            </section>
           </div>
         </div>
       </section>
@@ -448,9 +486,9 @@
     <footer class="site-footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="#top" aria-label="JibJab Alternative home">
-            <span class="brand-mark" aria-hidden="true">JJ!</span>
-            <span class="brand-text">JibJab <em>Alternative</em></span>
+          <a class="brand" href="#top" aria-label="CarolCrew home">
+            <span class="brand-mark" aria-hidden="true">CC!</span>
+            <span class="brand-text">Carol<em>Crew</em></span>
           </a>
           <p>Funny music videos with your faces in them. Made for group chats, Christmas cards, and people who take nothing seriously.</p>
         </div>
@@ -469,26 +507,41 @@
         </div>
       </div>
       <div class="container footer-legal">
-        <p>
-          © 2026 JibJab Alternative. Not affiliated with, endorsed by, or connected to JibJab or TikTok. JibJab is a
-          trademark of its owner. All six carols are traditional public-domain songs. Recordings: “Deck the Halls” —
-          United States Air Force Band and Singing Sergeants (public domain); “Jingle Bells” — Robotchoir (public domain);
-          “Joy to the World” — United States Army Band (public domain); “O Holy Night” — United States Air Force Band of
-          the Golden West (public domain); We Wish you a Merry Christmas Kevin MacLeod (incompetech.com) — Licensed under
-          Creative Commons: By Attribution 4.0 License — <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">http://creativecommons.org/licenses/by/4.0/</a>;
-          Angels We Have Heard on High Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution
-          3.0 License — <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/3.0/</a>.
-          All clips were edited: excerpted or spliced to 24 seconds, faded, loudness-normalized and re-encoded. Full
-          credits are in the <a href="#recording-credits">Carol History</a> section.
-        </p>
-        <p>Your photos stay on your device. Export runs in your browser with Canvas, Web Audio and WebCodecs.</p>
+        <div class="footer-legal-copy">
+          <p class="footer-copyright">
+            © 2026 CarolCrew. Not affiliated with, endorsed by, or connected to JibJab or TikTok. JibJab is a trademark
+            of its owner. All six carols are traditional songs in the public domain.
+          </p>
+          <p>Your photos stay on your device. CarolCrew has no accounts, no trackers and makes no third-party requests. Export runs in your browser with Canvas, Web Audio and WebCodecs.</p>
+        </div>
+        <div class="footer-credits">
+          <h4>Recordings &amp; licenses</h4>
+          <ul>
+            <li>“Deck the Halls” — United States Air Force Band and Singing Sergeants <span>(public domain)</span></li>
+            <li>“Jingle Bells” — Robotchoir <span>(public domain)</span></li>
+            <li>“Joy to the World” — United States Army Band <span>(public domain)</span></li>
+            <li>“O Holy Night” — United States Air Force Band of the Golden West <span>(public domain)</span></li>
+            <li>
+              “We Wish You a Merry Christmas” — Kevin MacLeod (incompetech.com), licensed under
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+            </li>
+            <li>
+              “Angels We Have Heard on High” — Kevin MacLeod (incompetech.com), licensed under
+              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>
+            </li>
+          </ul>
+          <p class="footer-credits-note">
+            All clips were edited: excerpted to 24 seconds, faded, loudness-normalized and re-encoded. Full credits are in
+            the <a href="#recording-credits">Carol History</a> section.
+          </p>
+        </div>
       </div>
     </footer>
 
     <!-- ══════════════════ HIDDEN FILE INPUTS ══════════════════ -->
-    <input type="file" id="face-file-input" accept="image/*" hidden />
-    <input type="file" id="group-file-input" accept="image/*" hidden />
-    <input type="file" id="audio-file-input" accept="audio/*" hidden />
+    <input type="file" id="face-file-input" accept="image/*" aria-label="Upload a face photo" hidden />
+    <input type="file" id="group-file-input" accept="image/*" aria-label="Upload a group photo" hidden />
+    <input type="file" id="audio-file-input" accept="audio/*" aria-label="Upload your own audio" hidden />
 
     <!-- ══════════════════ FACE PICKER DIALOG ══════════════════ -->
     <dialog id="faces-dialog" class="modal" aria-labelledby="faces-title">
@@ -531,7 +584,7 @@
         <h2 id="crop-title">Frame that face</h2>
         <p class="modal-lead">Drag to move the photo. Zoom until your face fills the circle.</p>
         <div class="crop-stage">
-          <canvas id="crop-canvas" width="320" height="320" aria-label="Crop preview; drag to reposition"></canvas>
+          <canvas id="crop-canvas" width="320" height="320" role="img" aria-label="Crop preview. Drag the photo, or use the arrow keys, to reposition it." tabindex="0"></canvas>
           <div class="crop-ring" aria-hidden="true"></div>
         </div>
         <label class="crop-zoom">
@@ -575,7 +628,7 @@
           <p class="modal-lead">Rendered right here in your browser as H.264 video + AAC audio (or Opus on browsers without an AAC encoder). No upload, no sign-up, no surprise watermark.</p>
           <div class="export-grid">
             <div class="export-preview-box">
-              <canvas id="export-poster-canvas" width="640" height="360" aria-label="Video thumbnail"></canvas>
+              <canvas id="export-poster-canvas" width="640" height="360" role="img" aria-label="Video thumbnail"></canvas>
               <span class="export-format-chip" id="export-format-chip">16:9</span>
             </div>
             <div class="export-facts">

@@ -1,0 +1,15 @@
+{
+  "name": "CarolCrew",
+  "short_name": "CarolCrew",
+  "description": "Put your faces into six classic Christmas carols and export a ready-to-send MP4 in your browser. Free, no sign-up, no uploads.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120a22",
+  "theme_color": "#120a22",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

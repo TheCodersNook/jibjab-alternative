@@ -1,8 +1,9 @@
-# JibJab Alternative
+# CarolCrew
 
-**Stick your face in a Christmas carol.** A free, no-sign-up, browser-only alternative to JibJab: drop your faces into six classic Christmas carols, sing along with karaoke lyrics, and export a real MP4 you can send to anyone.
+**Stick your face in a Christmas carol.** CarolCrew is a free, no-sign-up, browser-only studio: drop your faces into six classic Christmas carols, sing along with karaoke lyrics, and export a real MP4 you can send to anyone. It started as a clean-room alternative to JibJab; the product is now branded **CarolCrew**. The GitHub repository and Pages path keep the original `jibjab-alternative` name so existing links do not break.
 
 - **Live site:** https://thecodersnook.github.io/jibjab-alternative/
+- **Quality checklist:** [docs/QA-CHECKLIST.md](docs/QA-CHECKLIST.md)
 - **Research notes:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
 ## What it does
@@ -15,7 +16,8 @@
 - **Real MP4 export, on your device** — Canvas 2D frames are encoded with WebCodecs H.264 at 30 fps and muxed with `mp4-muxer`. Audio is AAC when the browser has an AAC encoder, and automatically falls back to Opus-in-MP4 when it does not.
 - **Download, share sheet, caption and links** — download the file, use the native share sheet on supported devices, copy a ready-made caption, or open pre-filled Text / Email / WhatsApp links.
 - **Use your own audio (optional)** — upload a track you have the rights to; the studio uses 8–30 seconds and rescales the lyrics timeline to match.
-- **Stays on your device** — no account, no uploads, no backend. Photos, face detection and settings stay in the browser; nothing is sent to a server. Photos persist only in browser memory and `localStorage`.
+- **Stays on your device** — no account, no uploads, no backend, no third-party requests. Fonts, face-detection models and carol clips are served from this site itself. Photos, face detection and settings stay in the browser; nothing is sent to a server. Photos persist only in browser memory and `localStorage` (under the `carolcrew:v1` key, migrating an older saved setup if present).
+- **Ready to share** — the exported file is named `carolcrew_<carol>_<recipient>_<date>.mp4`, the end card reads “Made with CarolCrew”, captions include `#CarolCrew`, and the site ships a social share image, app icons, web manifest, `robots.txt`, sitemap and a friendly 404 page.
 
 ## The six carols
 
@@ -30,7 +32,7 @@
 
 All six carols are **traditional songs in the public domain** ("Deck the Halls," "Jingle Bells," "We Wish You a Merry Christmas," "Joy to the World," "O Holy Night," "Angels We Have Heard on High"). The recordings bundled here are **not** original to this project. Each was cut to a 24.0-second clip, given short fades, loudness-normalized to about −16 LUFS (true-peak ceiling −2 dB), and encoded as a 192 kbps CBR MP3 at 48 kHz stereo. Four recordings are public domain; two are used under Creative Commons Attribution licences and were modified (excerpted, faded, normalized and re-encoded). Full credits, licence links and edit notes are below.
 
-The internal template IDs (`disco`, `lastSlice`, `breakroom`, `funk`, `nocturne`, `sax`) and MP3 filenames are kept for URL, render-engine and saved-state compatibility.
+The internal template IDs (`disco`, `lastSlice`, `breakroom`, `funk`, `nocturne`, `sax`) and MP3 filenames are kept for URL, render-engine and saved-state compatibility. The saved-state key is `carolcrew:v1`; the app reads the older `jibjab-alt:v1` entry once as a fallback.
 
 ### Audio credits and licences
 
@@ -56,7 +58,8 @@ The clips are also tagged with title, artist, copyright and source metadata. The
 - **Audio:** `src/audio/tracks.js` fetches and decodes the six clips in `public/audio/*.mp3` (48 kHz stereo, 24.0 s, about 577 KB each). If a clip is missing or cannot be decoded, it falls back to the live `OfflineAudioContext` synth in `src/audio/songs.js` and `src/audio/studio.js`, which is kept only as a fallback. `src/audio/audio.js` handles decoding uploads and synchronized preview playback. Vocal clips (`lastSlice`, `funk`) use lyric timings synced to the sung words; the instrumental clips use evenly spaced lines as reading cues.
 - **Export:** `src/export/mp4.js` renders the same frame function used by the preview into a `VideoEncoder` (H.264, `avc1.42001f`-style baseline with level chosen by the encoder), encodes the audio to AAC when possible and otherwise to Opus, muxes with `mp4-muxer`, and produces a `Blob` MP4. The studio probes the browser's codecs before enabling export and tells the user which audio codec will be used.
 - **Face finder:** `src/face/detect.js` lazy-loads `@mediapipe/tasks-vision` and a local WASM runtime plus two BlazeFace TFLite models from `public/mediapipe/`. Both the short-range and full-range models run on a downscaled copy of the photo; overlapping results are merged, tiny background faces are ignored, and the remaining boxes are sorted left-to-right into rows. `makeFaceCrop` expands each box into a centred square (1.42× the face size), nudges it using eye and mouth keypoints, clamps it to the photo, and writes a 512×512 JPEG for the cast slot. The selected face is mapped to the role chosen in the picker dialog; photos never leave the page.
-- **UI:** vanilla JavaScript and CSS, no framework. Vite 8 builds a fully static site with a relative base so it works from any GitHub Pages project path.
+- **UI:** vanilla JavaScript and CSS, no framework. Vite 8 builds a fully static site with a relative base so it works from any GitHub Pages project path. Bricolage Grotesque and Space Grotesk are self-hosted as Latin-subset variable WOFF2 files in `src/assets/fonts/` (SIL Open Font License 1.1), so the page makes no third-party font requests.
+- **Landing previews:** the hero loop and the six template cards render at 1280×720 with `state.preview = true`: full-resolution scene art, cast, bursts and confetti, without in-video badges, scene signs or karaoke. That keeps both previews clean and proportionally correct after CSS downscaling. The hero loop is capped at about 30 fps and pauses when the hero is off-screen or the tab is hidden; reduced-motion visitors see a still poster.
 
 ## Run locally
 
@@ -77,6 +80,7 @@ src/
   main.js               App controller: state, UI wiring, crop/camera, export flow, persistence
   styles.css            Design system and responsive layout
   data/templates.js     Templates, carol lyrics and timings, recording credits, demo cast, formats, carol history
+  assets/fonts/         Self-hosted Bricolage Grotesque + Space Grotesk variable fonts (SIL OFL 1.1)
   audio/
     studio.js           Web Audio synth + DSP helpers (fallback only)
     songs.js            Six carol synth arrangements, used only if a clip fails to load
@@ -91,8 +95,16 @@ public/
   audio/*.mp3           Six 24-second carol clips (48 kHz stereo, 192 kbps)
   demo/*.jpg            Demo cast portraits
   mediapipe/            MediaPipe WASM runtime + BlazeFace models (Apache-2.0, licence included)
-  favicon.svg, .nojekyll
-docs/RESEARCH.md        JibJab research + carol history + recording credits
+  favicon.svg           “CC!” brand favicon
+  apple-touch-icon.png, icon-192.png, icon-512.png, manifest.json
+                        Home-screen icons and web app manifest
+  og-image.png          1200×630 social share card
+  robots.txt, sitemap.xml, 404.html
+                        Crawler hints and a GitHub Pages not-found fallback
+  .nojekyll
+docs/
+  QA-CHECKLIST.md       Release checklist with status, fixes and verification notes
+  RESEARCH.md           JibJab research + carol history + recording credits
 ```
 
 ## Export compatibility notes
@@ -106,10 +118,12 @@ docs/RESEARCH.md        JibJab research + carol history + recording credits
 
 [docs/RESEARCH.md](docs/RESEARCH.md) covers what JibJab is, how its business and products evolved, the history of each carol, and how the clips and scenes were put together.
 
-This project is not affiliated with, endorsed by, or connected to JibJab. JibJab is a trademark of its owner. Modern copyrighted Christmas songs are not included. The six carol melodies and traditional lyrics are in the public domain; the backing recordings are credited Wikimedia Commons performances (four public domain, two CC BY) and are not original to this project.
+CarolCrew is not affiliated with, endorsed by, or connected to JibJab or TikTok. JibJab is a trademark of its owner; the name appears here only for historical and comparative reference. Modern copyrighted Christmas songs are not included. The six carol melodies and traditional lyrics are in the public domain; the backing recordings are credited Wikimedia Commons performances (four public domain, two CC BY) and are not original to this project.
 
 ## License
 
 [MIT](LICENSE) covers the project's code and original artwork. The bundled recordings keep their own status: four are public-domain recordings and two are Creative Commons Attribution clips by Kevin MacLeod. If you reuse the clips, keep the attribution above (including the licence links) and note that the recordings were edited.
 
 Group-photo face detection uses [Google MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) and its BlazeFace short-range and full-range TFLite models, licensed under Apache-2.0. The runtime and model files are redistributed unmodified in `public/mediapipe/`, with the licence text in `public/mediapipe/LICENSE`.
+
+The interface uses Bricolage Grotesque and Space Grotesk (Latin subsets, variable WOFF2), licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/).

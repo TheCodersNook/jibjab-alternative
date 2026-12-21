@@ -115,7 +115,8 @@ const shareWhatsapp = byId('share-whatsapp');
 const btnExportAgain = byId('btn-export-again');
 
 // ───────────────────────────── Constants & state ─────────────────────────────
-const STORAGE_KEY = 'jibjab-alt:v1';
+const STORAGE_KEY = 'carolcrew:v1';
+const LEGACY_STORAGE_KEYS = ['jibjab-alt:v1'];
 const MAX_IMAGE_BYTES = 16 * 1024 * 1024;
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
 const DEFAULT_DURATION = VIDEO_DURATION || 24;
@@ -326,7 +327,12 @@ function scheduleSave() {
 
 function loadState() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    let stored = localStorage.getItem(STORAGE_KEY);
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      if (stored) break;
+      stored = localStorage.getItem(legacyKey);
+    }
+    const raw = JSON.parse(stored || 'null');
     if (!raw || typeof raw !== 'object') return;
     if (TEMPLATE_BY_ID[raw.templateId]) state.templateId = raw.templateId;
     if (FORMATS[raw.formatId]) state.formatId = raw.formatId;
@@ -358,8 +364,8 @@ function setView(next) {
   studioView.hidden = view !== 'studio';
   document.body.dataset.view = view;
   document.title = view === 'studio'
-    ? 'Chaos Studio — JibJab Alternative'
-    : 'JibJab Alternative — Public-domain Christmas carols with your face in them';
+    ? 'CarolCrew Studio — Make your carol video'
+    : 'CarolCrew — Put your faces in classic Christmas carols';
 }
 
 function openStudio(templateId = null) {
@@ -415,6 +421,16 @@ function route() {
 let heroCtx = null;
 let heroState = null;
 let heroRaf = 0;
+let heroInView = true;
+
+if (typeof IntersectionObserver === 'function') {
+  const heroVisualEl = document.querySelector('.hero-visual');
+  if (heroVisualEl) {
+    new IntersectionObserver((entries) => {
+      heroInView = entries.some((e) => e.isIntersecting);
+    }, { threshold: 0.04 }).observe(heroVisualEl);
+  }
+}
 
 function buildHeroState() {
   const t = TEMPLATE_BY_ID.disco || TEMPLATES[0];
@@ -424,9 +440,10 @@ function buildHeroState() {
     to: 'Bestie',
     from: 'Your Secret Santa',
     ps: '',
-    format: { id: 'landscape', width: 640, height: 360 },
+    format: { id: 'landscape', width: 1280, height: 720 },
   });
   heroState.duration = DEFAULT_DURATION;
+  heroState.preview = true;
 }
 
 function paintHero(u) {
@@ -447,13 +464,18 @@ function startHeroLoop() {
   }
   if (heroRaf) return;
   const startAt = performance.now();
+  let lastPaint = 0;
   const tick = (now) => {
     if (view !== 'home') {
       heroRaf = 0;
       return;
     }
-    const u = (((now - startAt) / 1000) % DEFAULT_DURATION) / DEFAULT_DURATION;
-    paintHero(u);
+    // Cap the hero loop at ~30 fps, and skip painting while the tab or hero is off-screen.
+    if (!document.hidden && heroInView && now - lastPaint >= 32) {
+      lastPaint = now;
+      const u = (((now - startAt) / 1000) % DEFAULT_DURATION) / DEFAULT_DURATION;
+      paintHero(u);
+    }
     heroRaf = requestAnimationFrame(tick);
   };
   heroRaf = requestAnimationFrame(tick);
@@ -470,14 +492,16 @@ function buildTemplateCards() {
     article.innerHTML = `
       <div class="template-open">
         <div class="card-poster">
-          <canvas width="640" height="360" role="img" aria-label="${t.title} preview with the demo cast"></canvas>
-          <span class="card-badge">${t.badge}</span>
-          <span class="card-duration">0:24</span>
+          <canvas width="1280" height="720" role="img" aria-label="${t.title} preview with the demo cast"></canvas>
         </div>
         <div class="card-body">
+          <div class="card-pills">
+            <span class="card-badge">${t.badge}</span>
+            <span class="card-faces">${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'}</span>
+            <span class="card-duration">0:24</span>
+          </div>
           <div class="card-title-row">
             <h3>${t.title}</h3>
-            <span class="card-faces">${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'}</span>
           </div>
           <p class="card-tagline">${t.tagline}</p>
           <div class="card-meta">
@@ -502,9 +526,10 @@ function buildTemplateCards() {
       to: 'Bestie',
       from: 'Your Secret Santa',
       ps: '',
-      format: { id: 'landscape', width: 640, height: 360 },
+      format: { id: 'landscape', width: 1280, height: 720 },
     });
     posterState.duration = DEFAULT_DURATION;
+    posterState.preview = true;
     renderFrame(ctx, posterState, t.posterAt);
   }
 }
@@ -1341,6 +1366,19 @@ function bindCropDialog() {
     cropState = null;
   });
 
+  cropCanvas.addEventListener('keydown', (e) => {
+    if (!cropState) return;
+    const step = e.shiftKey ? 24 : 10;
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    const move = moves[e.key];
+    if (!move) return;
+    e.preventDefault();
+    cropState.panX += move[0];
+    cropState.panY += move[1];
+    clampCropPan();
+    drawCrop();
+  });
+
   cropStage.addEventListener('pointerdown', (e) => {
     if (!cropState) return;
     e.preventDefault();
@@ -2076,7 +2114,7 @@ async function shareExport() {
   try {
     const file = new File([lastExport.blob], lastExport.filename, { type: 'video/mp4' });
     if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: `${t.title} — JibJab Alternative`, text: caption });
+      await navigator.share({ files: [file], title: `${t.title} — CarolCrew`, text: caption });
       return;
     }
   } catch (err) {
@@ -2257,6 +2295,20 @@ function bindEvents() {
   // Studio: step tabs and next buttons.
   for (const tab of $$('.step-tab', studioView)) {
     tab.addEventListener('click', () => setStep(tab.dataset.step));
+    tab.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      const tabs = $$('.step-tab', studioView);
+      const index = tabs.indexOf(tab);
+      const next =
+        e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? tabs.length - 1
+            : (index + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      e.preventDefault();
+      tabs[next].focus();
+      setStep(tabs[next].dataset.step);
+    });
   }
   studioView.addEventListener('click', (e) => {
     const nextBtn = e.target.closest('.js-next');
@@ -2410,6 +2462,7 @@ async function init() {
   });
 
   route();
+  updateShareLinks(buildCaption());
 
   await Promise.allSettled([ensureFonts(), preloadDemoImages(), preloadCastImages()]);
   buildTemplateCards();

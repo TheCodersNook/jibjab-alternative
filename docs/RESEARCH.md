@@ -80,7 +80,7 @@ Required attribution for the Creative Commons clips (changes were made):
 
 ## 4. Product decisions
 
-| Area | JibJab (as researched) | JibJab Alternative |
+| Area | JibJab (as researched) | CarolCrew (this project) |
 |------|------------------------|--------------------|
 | Price | Paid plans/credits or subscriptions | Free, no account, no export paywall |
 | Where it runs | Hosted service with server-side/cloud rendering | Static site; all rendering and MP4 encoding in the browser |
