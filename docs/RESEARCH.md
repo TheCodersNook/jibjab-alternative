@@ -1,6 +1,6 @@
 # Research notes
 
-_Compiled December 20–21, 2026. Chart data moves fast; the figures below are what the cited sources showed on those dates._
+_Updated December 21, 2026._
 
 ## 1. What JibJab is
 
@@ -30,37 +30,34 @@ JibJab is an American digital entertainment and personalized-greetings company, 
 
 - **Cost and friction.** JibJab's modern catalog is built around paid plans, credits or subscriptions. This project is free, needs no account, and has no export paywall.
 - **Speed and ownership.** Everything here runs locally in the browser: photos never leave the device, crop/drag/zoom is instant, and the MP4 is rendered on the user's own machine with no render queue.
-- **Copyright-safe trend songs.** Instead of licensing or copying recordings, each template takes the *shape* of a current trend — tempo, mood, structure — and pairs it with original synthesized music and new joke lyrics. Users who own the rights to a track can upload 8–30 seconds of their own audio instead.
+- **Copyright-clean Christmas carols.** Modern Christmas hits are still under copyright. The six carols here are centuries-old songs in the public domain, and every backing track is synthesized from scratch with original arrangements. Users who own the rights to a different track can upload 8–30 seconds of their own audio instead.
 - **Built for the group chat.** Vertical, square and wide exports; karaoke lyrics; a personal dedication and P.S.; one-click caption copy and share links.
 
-## 2. December 2026 TikTok trend signals
+## 2. The six public-domain Christmas carols
 
-We looked at several independent TikTok chart trackers during **December 19–21, 2026** and pulled out repeated signals rather than one-off songs. Full URLs are in section 6.
+Every song bundled in the app is a traditional carol whose melody and lyrics are in the public domain. Each was arranged and recorded from scratch in code; no commercial recordings or modern copyrighted songs are used.
 
-| Signal | What the charts showed | How the app uses it |
-|--------|------------------------|---------------------|
-| **Festive pop takeover** | Tokchart's worldwide songs chart for Dec 20 had "All I Want for Christmas Is You" (Mariah Carey) at #1 with +36,878 videos/day and "Last Christmas" (Wham!) at #2 with +24,011/day. Rising Trends' Dec 19 TikTok Top 50 list had the same two songs at #1 and #2. | **The Last Slice** — festive pop at 120 BPM with sleigh bells, a holiday room, and a joke about guarding the last dessert. |
-| **Dramatic piano** | "Chopin Nocturne No. 2 Piano Mono" by moshimo sound design appears across Endless (7.4M videos, trending in Australia, Chile and Indonesia), YoTrends US (#3, 131 US videos that week) and Virlo (#2). The soft, mournful piano is used as ironic contrast under everyday drama. | **Nocturne for Leftovers** — 80 BPM dramatic piano and strings, two cast members, and the tragedy of eating leftover cake at 3 a.m. |
-| **Sax house, sped up** | "Saxophones getting louder – Sped Up" (AntonioVivald) has 2.1M videos on Endless and sits at #4 on Virlo's daily chart, where it powers the "closing the door prank" trend. | **Saxophone Situation** — 120 BPM sax-house horns, five cast members, a rooftop sunset, and a lyric hook about saxophones getting louder. |
-| **Slowed funk / phonk** | "IMITADORA FUNK (Slowed)" (wither & zhyar) is #2 on YoTrends' US chart for the week ending Dec 19 (155 US videos). Virlo and Trenmo both show funk-family sounds ("Christmas funk", "Christmas Midnight Champagne") climbing around the same week. | **Funk It Up** — 130 BPM funk phonk with 808 slides, cowbell, and a neon alley. |
-| **Disco revival and dance cuts** | "DOD" by JT is #3 on Rising Trends' Dec 19 chart (and in TikTok's Top 50); the sped-up "boom clap" (Charli XCX) carries the quick-cut clap trend with about 3.2M videos on SocialPilot and 3.4M on Endless. | **Disco Fever** — nu-disco at 120 BPM with a mirrorball, flared jumpsuits, and four cast members striking poses. |
-| **Evergreen office chaos** | Not a single sound, but a permanent eCard category (birthdays and workplace humor) and the reason people open JibJab-style tools mid-week. | **Breakroom Banger** — office funk at 120 BPM for birthdays, with a printer jam, a cake on the copier, and three coworkers. |
+| Template | Carol | Style in the app | History and public-domain status |
+|----------|-------|------------------|----------------------------------|
+| `disco` | **Deck the Halls** | Carol disco · 120 BPM · C major · 4 cast | The melody is the 16th-century Welsh tune "Nos Galan." Thomas Oliphant wrote the English lyrics in 1862. |
+| `lastSlice` | **Jingle Bells** | Festive pop · 120 BPM · C major · 4 cast | James Lord Pierpont wrote the song in 1857 for Thanksgiving in Medford, Massachusetts. It is a Christmas standard despite never mentioning Christmas. |
+| `breakroom` | **We Wish You a Merry Christmas** | Office-party waltz (3/4) · 120 BPM · C major · 3 cast | Traditional English carol from the West Country, linked to the 16th–19th centuries and first published in 1833. The "figgy pudding" custom it references is older still. |
+| `funk` | **Joy to the World** | Funk gospel · 130 BPM · D major · 4 cast | Isaac Watts published the words in 1719; Lowell Mason arranged the tune "Antioch" in 1836, with a nod to Handel's Messiah. |
+| `nocturne` | **O Holy Night** | Dramatic piano · 80 BPM · C major · 2 cast | French poet Placide Cappeau wrote "Minuit, chrétiens" in 1847; Adolphe Adam composed the music the same year. John Sullivan Dwight's English version followed in 1855. |
+| `sax` | **Angels We Have Heard on High** | Sax house · 120 BPM · F major · 5 cast | The tune comes from the 18th-century French carol "Les Anges dans nos campagnes." James Chadwick published an English version in 1860. |
 
-Other signals we noted but did not turn into templates: Postdom's weekly trend scan (Dec 14–20) showed POV videos on "Phantom" (1.6M+ videos), "Day 1 vs later" on "After Hours", and "Unpopular opinion" on "Oga Adviser"; Buffer highlighted the credit-card-swipe "how my life sounds when I leave the house" trend, "Rockin' Around The Christmas Tree", and "Kung Fu Fighting" pet videos. These are useful for future templates or trend-specific captions.
+### What "public domain" means here
 
-### What "trend-inspired" means here
+- The **melodies and traditional lyrics** of these six carols are old enough to be free of copyright restrictions. The app uses only that traditional material.
+- **Every arrangement, synthesized performance, MP3 master and cartoon scene** was created for this project from scratch. The recordings themselves are original works owned by this project and released under the MIT license.
+- **Modern Christmas songs are excluded.** Hits such as "All I Want for Christmas Is You," "Last Christmas," "Jingle Bell Rock," "Rockin' Around the Christmas Tree" and "Feliz Navidad" are still protected by copyright. A personal-use claim does not make it safe to publish them in a public repository, so they are not bundled.
+- If a user has the rights to another recording, the studio lets them upload it (audio files are trimmed to 8–30 seconds) and overlays the same video.
 
-- We copy **tempo, mood, instrumentation style and structure** — not melodies, lyrics, recordings, or artist names in the songs.
-- Every song is composed in code in `src/audio/songs.js` using the project's own synth in `src/audio/studio.js`. No third-party samples, loops or recordings are shipped.
-- Song titles, lyrics and scenes are original and written for this app.
-- The trend is used for **timing and relevance**, which is how trends work; the copyright stays with nobody but the new work.
-- If a user has the rights to a specific track, the studio lets them upload it (audio files are trimmed to 8–30 seconds) and overlays the same video.
+## 3. From carol to song
 
-## 3. From trend to song
-
-1. **Compose** in code: each template in `src/audio/songs.js` defines tempo, key, instrument patterns and song sections (intro, verse, chorus, outro). `src/audio/studio.js` provides synths (kick, snare, hats, bass, pads, plucks, bells, piano, strings, sax-like leads), filters, delays, reverb and limiting.
+1. **Compose** in code: each arrangement in `src/audio/songs.js` defines tempo, key, chord progression, carol melody and instrument patterns (intro, verses, refrain, button). `src/audio/studio.js` provides synths for drums, bass, pads, plucks, bells, piano, organ, sax, vocal chops and risers, plus reverb and limiting.
 2. **Render offline:** an `OfflineAudioContext` renders the exact 24-second stereo mix at 48 kHz.
-3. **Bake to MP3:** because live offline rendering took 10–20+ seconds on slower machines (and blocked the first play), the six masters were pre-rendered once through that same synth and encoded to MP3 (`public/audio/*.mp3`). The site loads them instantly; the live synth stays in the codebase as a fallback if a file fails.
+3. **Bake to MP3:** because live offline rendering took 15+ seconds and blocked the first play, the six masters were pre-rendered once through that same synth and encoded to MP3 (`public/audio/*.mp3`, 192 kbps stereo, 48 kHz, about 576 KB each). The site loads them instantly; the live synth stays in the codebase as a fallback if a file fails.
 4. **Sync:** the player and the renderer share one clock; lyrics start at fixed points (`src/data/templates.js`) and glow karaoke-style as the song progresses. Uploaded audio rescales those lyric timings to its own duration.
 
 ## 4. Product decisions
@@ -70,14 +67,14 @@ Other signals we noted but did not turn into templates: Postdom's weekly trend s
 | Price | Paid plans/credits or subscriptions | Free, no account, no export paywall |
 | Where it runs | Hosted service with server-side/cloud rendering | Static site; all rendering and MP4 encoding in the browser |
 | Photos | Uploaded to the service | Stay on-device in memory/localStorage |
-| Music | Licensed catalog and originals | Six original synth songs + optional user-owned audio upload |
+| Music | Licensed catalog and originals | Six public-domain carol arrangements synthesized in-house + optional user-owned audio upload |
 | Formats | Web eCard/video sharing | MP4 download for 9:16, 1:1 and 16:9; share sheet, caption and messaging links |
-| Personalization | Names/photos in templated scenes | Names in badge, lyric line, end card and P.S., plus three lyric timed lines |
+| Personalization | Names/photos in templated scenes | Names in badge, lyric line, end card and P.S., plus lyric-timed lines |
 | Watermark | Varies by plan | No center watermark; small badge only |
 
 ## 5. Limitations and honesty
 
-- Trend charts change daily; the template set reflects the week of December 20, 2026 and is intentionally small and original.
+- The bundled catalog is intentionally small: six 24-second carol arrangements. Modern copyrighted Christmas hits are not included.
 - MP4 export depends on browser WebCodecs support. H.264 + AAC is the most compatible pair. In browsers where AAC encoding fails at runtime, the app falls back to Opus-in-MP4 and says so; that plays in major browsers and players but some older editors prefer AAC.
 - Text, Email and WhatsApp links carry the caption only. The video has to be downloaded and attached (or shared with the native share sheet on phones that support file sharing).
 - Camera capture needs permission and a camera; when unavailable, the app explains the problem and points users to photo upload.
@@ -97,15 +94,12 @@ Accessed December 20–21, 2026.
 - Cartoon Brew, "An Exclusive Excerpt from Friends, Fans and Followers" (April 20, 2009) — https://www.cartoonbrew.com/books/an-exclusive-excerpt-from-friends-fans-and-followers-12931.html
 - CNBC, "How an ex-banker and his artist brother built JibJab" (December 21, 2016) — https://www.cnbc.com/2016/12/21/how-an-ex-banker-and-his-artist-brother-built-jibjab.html
 
-**TikTok trend signals**
+**Carols and public-domain background**
 
-- Tokchart, "Trending TikTok Songs This Week (20 December 2026)" — https://tokchart.com/tiktok-trending-songs
-- Tokchart, "Trending TikTok Sounds This Week (20 December 2026)" — https://tokchart.com/tiktok-trending-sounds
-- Rising Trends, "Trending TikTok Songs" (updated December 19, 2026) — https://www.risingtrends.co/blog/trending-tiktok-songs
-- YoTrends, "Trending TikTok Songs and Sounds This Week (US)" (chart of December 19, 2026) — https://yotrends.ai/en/tiktok-sounds/
-- Endless, "Trending TikTok sounds worldwide today" — https://endless.app/radar/tiktok/songs
-- Virlo, "Trending TikTok Sounds (Updated Daily)" — https://virlo.ai/tools/trending-tiktok-sounds
-- Postdom, "TikTok trends this week, 14–20 Dec 2026: what's working" — https://postdom.com/blog/tiktok-trends
-- SocialPilot, "Trending TikTok Sounds & Viral Trends in December 2026" (December 15, 2026) — https://www.socialpilot.co/blog/tiktok-trends
-- Buffer, "13 Trending Songs on TikTok in December 2026" (December 18, 2026) — https://buffer.com/resources/trending-songs-tiktok/
-- Trenmo, "Trending TikTok sounds" — https://trenmo.app/trending-tiktok-sounds
+- Wikipedia, "Deck the Halls" — https://en.wikipedia.org/wiki/Deck_the_Halls
+- Wikipedia, "Jingle Bells" — https://en.wikipedia.org/wiki/Jingle_Bells
+- Wikipedia, "We Wish You a Merry Christmas" — https://en.wikipedia.org/wiki/We_Wish_You_a_Merry_Christmas
+- Wikipedia, "Joy to the World" — https://en.wikipedia.org/wiki/Joy_to_the_World
+- Wikipedia, "O Holy Night" — https://en.wikipedia.org/wiki/O_Holy_Night
+- Wikipedia, "Angels We Have Heard on High" — https://en.wikipedia.org/wiki/Angels_We_Have_Heard_on_High
+- Wikipedia, "Public domain" — https://en.wikipedia.org/wiki/Public_domain

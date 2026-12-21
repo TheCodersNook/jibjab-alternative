@@ -774,7 +774,7 @@ export function drawOfficeChar(ctx, c) {
 
   withBody(ctx, c, bounce, tilt, sway, () => {
     if (roleIndex === 0) {
-      // Birthday VIP
+      // Office party VIP
       straightLeg(ctx, -1, { footX: -28, footY: 0, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
       straightLeg(ctx, 1, { footX: 28, footY: 0, color: '#2B2D6E', shoe: { style: 'dress', upper: '#2B2140', sole: '#0E0B20', accent: '#FF4FA3' } });
       drawTorsoShape(ctx, '#FF4FA3', { topHalf: 51, waistHalf: 42 });
@@ -789,7 +789,7 @@ export function drawOfficeChar(ctx, c) {
       ctx.rotate(0.72);
       rr(ctx, -66, -13, 132, 26, 6);
       fillStroke(ctx, '#FFE45C', INK, 5);
-      label(ctx, 'BDAY VIP', 0, 1, { size: 17, weight: 800, fill: INK, align: 'center', font: FONT_DISPLAY });
+      label(ctx, 'OFFICE VIP', 0, 1, { size: 16, weight: 800, fill: INK, align: 'center', font: FONT_DISPLAY });
       ctx.restore();
 
       hairBack(ctx, 'bun', '#2B1A2A');

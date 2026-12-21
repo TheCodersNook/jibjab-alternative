@@ -755,7 +755,7 @@ function officeBg(ctx, c) {
   }
 
   // banner
-  const bannerText = `HAPPY BDAY, ${String(to || 'BESTIE').toUpperCase()}!`;
+  const bannerText = `MERRY CHRISTMAS, ${String(to || 'BESTIE').toUpperCase()}!`;
   drawBanner(ctx, W / 2, H * (tall ? 0.105 : 0.14), W * (tall ? 0.86 : 0.46), H * (tall ? 0.058 : 0.09), bannerText, tSec);
 
   // clock
@@ -1041,7 +1041,7 @@ function funkBg(ctx, c) {
   const wordY = H * (tall ? 0.21 : 0.255);
   const wordSize = Math.min(tall ? W * 0.27 : W * 0.215, H * (tall ? 0.2 : 0.32));
   glow(ctx, W * 0.5, wordY, wordSize * 2.2, '255,79,163', 0.3);
-  drawNeonWord(ctx, 'FUNK', W * 0.5, wordY, wordSize, '#D7FF3F', '215,255,63', -0.06);
+  drawNeonWord(ctx, 'JOY', W * 0.5, wordY, wordSize, '#D7FF3F', '215,255,63', -0.06);
   // drips
   ctx.fillStyle = '#D7FF3F';
   ctx.strokeStyle = INK;
@@ -1630,15 +1630,15 @@ function drawBillboard(ctx, W, H, tSec, u, tall) {
     circle(ctx, px, py, Math.max(4, bh * 0.035), `rgba(255,228,150,${(0.35 + 0.65 * on).toFixed(2)})`, INK, 3);
   }
   // lettering
-  const s1 = bh * 0.34;
-  const s2 = bh * 0.26;
+  const s1 = bh * 0.42;
+  const s2 = bh * 0.225;
   ctx.save();
   ctx.shadowColor = 'rgba(255,120,80,0.85)';
   ctx.shadowBlur = 8 + 22 * loud;
-  label(ctx, 'SAXOPHONES', 0, -bh * 0.12, {
+  label(ctx, 'GLORIA', 0, -bh * 0.1, {
     size: s1, weight: 800, fill: '#FFE45C', align: 'center', font: FONT_DISPLAY, stroke: INK, strokeWidth: s1 * 0.14,
   });
-  label(ctx, 'GETTING LOUDER', 0, bh * 0.22, {
+  label(ctx, 'IN EXCELSIS DEO', 0, bh * 0.24, {
     size: s2, weight: 800, fill: '#FF8FB5', align: 'center', font: FONT_DISPLAY, stroke: INK, strokeWidth: s2 * 0.16,
   });
   ctx.restore();

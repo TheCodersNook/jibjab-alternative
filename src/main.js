@@ -342,7 +342,7 @@ function setView(next) {
   document.body.dataset.view = view;
   document.title = view === 'studio'
     ? 'Chaos Studio — JibJab Alternative'
-    : 'JibJab Alternative — Stick your face in funny music videos';
+    : 'JibJab Alternative — Public-domain Christmas carols with your face in them';
 }
 
 function openStudio(templateId = null) {
@@ -517,7 +517,7 @@ function buildFilters() {
   }
 }
 
-// ───────────────────────────── Home: trend pulse ─────────────────────────────
+// ───────────────────────────── Home: carol history ─────────────────────────────
 const TREND_TONES = {
   festive: '#FF8FB5',
   funk: '#D7FF3F',
@@ -539,12 +539,12 @@ function renderTrends() {
       <div class="trend-card-body">
         <div class="trend-card-head">
           <h3>${sig.icon} ${sig.title}</h3>
-          <span class="trend-tag">${mapped.categoryLabel === 'Trending' ? 'Trending' : mapped.categoryLabel + ' pick'}</span>
+          <span class="trend-tag">${mapped.categoryLabel}</span>
         </div>
         <p class="trend-signal"></p>
         <div class="trend-foot">
           <span class="trend-source"></span>
-          <button class="trend-use" type="button" data-open-studio="${mapped.id}">Use this vibe: ${mapped.title} <span aria-hidden="true">→</span></button>
+          <button class="trend-use" type="button" data-open-studio="${mapped.id}">Open this carol: ${mapped.title} <span aria-hidden="true">→</span></button>
         </div>
       </div>`;
     $('.trend-signal', card).textContent = sig.signal;
@@ -630,10 +630,10 @@ function renderSongList() {
     btn.innerHTML = `
       <span class="song-emoji" style="background:${song.accent}" aria-hidden="true">${song.emoji}</span>
       <span class="song-info"><strong></strong><small></small></span>
-      <span class="song-tag">${song.category === 'trending' ? 'Trending' : song.categoryLabel}</span>
+      <span class="song-tag">${song.categoryLabel}</span>
       <span class="song-check" aria-hidden="true">✓</span>`;
     $('strong', btn).textContent = song.title;
-    $('small', btn).textContent = `${song.songSubtitle} · original`;
+    $('small', btn).textContent = `${song.songSubtitle} · public-domain carol`;
     songList.appendChild(btn);
   }
 
@@ -745,7 +745,7 @@ function updateNowPlaying() {
   if (getTrackKey() === 'custom' && state.audio) {
     nowPlaying.textContent = `🎧 ${state.audio.name} · your track`;
   } else {
-    nowPlaying.textContent = `${t.emoji} ${t.title} · original banger`;
+    nowPlaying.textContent = `${t.emoji} ${t.title} · public-domain carol`;
   }
 }
 
@@ -805,8 +805,8 @@ function updateExportSummary() {
   const custom = getTrackKey() === 'custom' && state.audio;
   const rows = [
     ['Starring', `${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'} · for ${names.to}`],
-    ['Banger', t.title],
-    ['Sound', custom ? `Your upload · ${state.audio.name}` : `Original song · ${t.songSubtitle}`],
+    ['Carol', t.title],
+    ['Sound', custom ? `Your upload · ${state.audio.name}` : `Public-domain carol · ${t.songSubtitle}`],
     ['MP4', `${f.ratio} · ${f.width}×${f.height} · 30 fps`],
     ['Length', `${formatSeconds(dur)} sec`],
   ];
@@ -833,7 +833,7 @@ function updateExportFacts() {
   exportFormatChip.textContent = f.ratio;
   exportFactCast.textContent = `${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'} · ${names.to}`;
   exportFactSong.textContent = t.title;
-  exportFactAudio.textContent = custom ? `Your upload · ${state.audio.name}` : 'Original song · synthesized';
+  exportFactAudio.textContent = custom ? `Your upload · ${state.audio.name}` : 'Public-domain carol · synthesized';
   exportFactFormat.textContent = `${f.ratio} · ${f.width}×${f.height} · 30 fps`;
   exportFactLength.textContent = `${formatSeconds(dur)} seconds`;
 }
@@ -895,7 +895,7 @@ let trackWarmTimer = 0;
 
 const player = new Player();
 
-// Once the studio is open and idle, quietly load the other bangers so switching is instant.
+// Once the studio is open and idle, quietly load the other carols so switching is instant.
 function scheduleTrackWarmup() {
   clearTimeout(trackWarmTimer);
   trackWarmTimer = setTimeout(() => {
@@ -1055,7 +1055,7 @@ function selectTrack() {
       if (myToken !== audioToken) return;
       console.error(err);
       loadedTrackKey = null;
-      toast(`Couldn't load the audio for “${t.title}”. Tap the banger again to retry.`, true);
+      toast(`Couldn't load the audio for “${t.title}”. Tap the song again to retry.`, true);
     })
     .finally(() => {
       if (myToken === audioToken) setStageLoading(null, false);
@@ -1714,7 +1714,7 @@ function bindExportDialog() {
   btnExportAgain.addEventListener('click', () => {
     closeExportDialog();
     setStep('song');
-    toast('Pick your next banger for another masterpiece 🎬');
+    toast('Pick your next carol for another masterpiece 🎬');
   });
 }
 
