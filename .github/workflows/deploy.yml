@@ -1,3 +1,4 @@
+# Deploy the public-domain carol build to GitHub Pages
 name: Deploy to GitHub Pages
 
 on:
