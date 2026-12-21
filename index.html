@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120a22" />
+    <title>JibJab Alternative — Stick your face in funny music videos</title>
+    <meta
+      name="description"
+      content="Put up to five faces into absurd original songs, sing along with karaoke lyrics, and export a ready-to-send MP4 in your browser. Free, no sign-up, no uploads."
+    />
+    <meta property="og:title" content="JibJab Alternative — Stick your face in funny music videos" />
+    <meta
+      property="og:description"
+      content="Six original trend-inspired bangers. Your faces. MP4 export in your browser. No sign-up, no subscription."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body data-view="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="JibJab Alternative home">
+          <span class="brand-mark" aria-hidden="true">JJ!</span>
+          <span class="brand-text">JibJab <em>Alternative</em></span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#templates" data-nav-link>Templates</a>
+          <a href="#trends" data-nav-link>Trend Pulse</a>
+          <a href="#how" data-nav-link>How it works</a>
+          <button class="btn btn-small btn-primary nav-cta" type="button" data-open-studio>
+            Make a video <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ══════════════════ HOME VIEW ══════════════════ -->
+      <div id="home-view" class="view">
+        <section class="hero" id="top">
+          <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+          <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow"><span aria-hidden="true">★</span> The face-swap music video machine</p>
+              <h1>Stick your face.<br />Start a <span class="hl-squiggle">chaos</span><br />anthem.</h1>
+              <p class="hero-lead">
+                Drop up to five faces into absurd original songs, sing along with karaoke lyrics, and export a
+                ready-to-send MP4 in seconds. It's JibJab energy — without the subscription or the copyright headache.
+              </p>
+              <div class="hero-cta">
+                <button class="btn btn-primary btn-large" type="button" data-open-studio>
+                  <span aria-hidden="true">🎬</span> Make a video — free
+                </button>
+                <a class="btn btn-ghost btn-large" href="#templates">See the bangers <span aria-hidden="true">↓</span></a>
+              </div>
+              <ul class="hero-perks" aria-label="Highlights">
+                <li><span aria-hidden="true">✓</span> No sign-up</li>
+                <li><span aria-hidden="true">✓</span> No uploads</li>
+                <li><span aria-hidden="true">✓</span> Real MP4 export</li>
+                <li><span aria-hidden="true">✓</span> Free forever</li>
+              </ul>
+            </div>
+
+            <div class="hero-visual" aria-label="Animated demo preview">
+              <div class="hero-orbit hero-orbit-1" aria-hidden="true">✦</div>
+              <div class="hero-orbit hero-orbit-2" aria-hidden="true">✦</div>
+              <div class="hero-card">
+                <div class="hero-card-bar">
+                  <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="live-pill"><i aria-hidden="true"></i> LIVE DEMO</span>
+                  <span class="hero-card-file">disco_fever.mp4</span>
+                </div>
+                <div class="hero-screen">
+                  <canvas id="hero-canvas" width="640" height="360" aria-label="Live animated preview of Disco Fever with the demo cast"></canvas>
+                </div>
+                <div class="hero-card-foot">
+                  <div class="hero-card-meta">
+                    <strong>🪩 Disco Fever</strong>
+                    <span>Original nu-disco banger · 0:24</span>
+                  </div>
+                  <button class="btn btn-small btn-primary" type="button" data-open-studio="disco">Put my faces in <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+              <div class="sticker sticker-round" aria-hidden="true"><span>MP4</span><small>READY</small></div>
+              <div class="sticker sticker-ticket" aria-hidden="true"><span>NO APP</span><small>NO SIGN-UP</small></div>
+              <div class="sticker-emoji sticker-e1" aria-hidden="true">🪩</div>
+              <div class="sticker-emoji sticker-e2" aria-hidden="true">🎷</div>
+              <div class="sticker-emoji sticker-e3" aria-hidden="true">🎂</div>
+            </div>
+          </div>
+
+          <div class="container">
+            <dl class="hero-stats" aria-label="App facts">
+              <div><dt>6</dt><dd>original bangers</dd></div>
+              <div><dt>1–5</dt><dd>faces per video</dd></div>
+              <div><dt>0:24</dt><dd>seconds of chaos</dd></div>
+              <div><dt>$0</dt><dd>forever, no catch</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>Original bangers</span><i>✦</i><span>Stick your face in it</span><i>✦</i><span>MP4 export</span><i>✦</i><span>No sign-up</span><i>✦</i><span>Karaoke lyrics</span><i>✦</i><span>9:16 · 1:1 · 16:9</span><i>✦</i><span>Your photos stay yours</span><i>✦</i>
+            </div>
+            <div class="marquee-group">
+              <span>Original bangers</span><i>✦</i><span>Stick your face in it</span><i>✦</i><span>MP4 export</span><i>✦</i><span>No sign-up</span><i>✦</i><span>Karaoke lyrics</span><i>✦</i><span>9:16 · 1:1 · 16:9</span><i>✦</i><span>Your photos stay yours</span><i>✦</i>
+            </div>
+          </div>
+        </div>
+
+        <section class="templates-section" id="templates">
+          <div class="container">
+            <div class="section-heading row-heading">
+              <div>
+                <p class="kicker">PICK YOUR POISON</p>
+                <h2>Six original bangers.<br />Zero copyright drama.</h2>
+              </div>
+              <div class="heading-aside">
+                <p>
+                  Every beat, hook and lyric is made from scratch with our own synth, then baked into a tiny audio
+                  file so it starts instantly. Each track takes a sound that's blowing up on TikTok right now and turns
+                  it into something unhinged — ready for your faces.
+                </p>
+                <button class="btn btn-outline-dark btn-small" id="btn-surprise-home" type="button"><span aria-hidden="true">🎲</span> Surprise me</button>
+              </div>
+            </div>
+
+            <div class="filter-row" id="template-filters" role="group" aria-label="Filter templates"></div>
+            <div class="template-grid" id="template-grid"></div>
+
+            <div class="fine-print">
+              <span aria-hidden="true">©</span>
+              <p>
+                All six songs are original compositions inspired by trend styles, not covers or copies of copyrighted
+                recordings. Already have the real trending sound? <button type="button" class="link-btn light" data-open-studio>Upload audio you have the rights to</button> in the studio.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-section" id="how">
+          <div class="container">
+            <div class="section-heading light center-heading">
+              <p class="kicker">HOW IT WORKS</p>
+              <h2>Selfie to sendable<br />in four steps.</h2>
+              <p>Everything happens on your device. No account, no uploads, no render farm, no waiting.</p>
+            </div>
+            <div class="steps-grid">
+              <article class="step-card" style="--step: #ff4fa3">
+                <span class="step-big" aria-hidden="true">01</span>
+                <div class="step-emoji" aria-hidden="true">🪩</div>
+                <h3>Pick a banger</h3>
+                <p>Nu-disco, festive pop, office funk, phonk-funk, dramatic piano or sax house. Each comes with its own cartoon world and karaoke lyrics.</p>
+              </article>
+              <article class="step-card" style="--step: #d7ff3f">
+                <span class="step-big" aria-hidden="true">02</span>
+                <div class="step-emoji" aria-hidden="true">🤳</div>
+                <h3>Feed it faces</h3>
+                <p>Upload 1–5 photos or take a selfie. Drag and zoom to frame each face. Not ready? Use the demo cast and swap yourself in later.</p>
+              </article>
+              <article class="step-card" style="--step: #38d6ff">
+                <span class="step-big" aria-hidden="true">03</span>
+                <div class="step-emoji" aria-hidden="true">💌</div>
+                <h3>Add the dedication</h3>
+                <p>Type who it's for and who it's from. Names appear in the starring badge, the lyrics and the end card. Add a P.S. for extra damage.</p>
+              </article>
+              <article class="step-card" style="--step: #ffd84d">
+                <span class="step-big" aria-hidden="true">04</span>
+                <div class="step-emoji" aria-hidden="true">📲</div>
+                <h3>Export MP4 &amp; share</h3>
+                <p>Choose vertical 9:16, square 1:1 or wide 16:9. Your browser renders an H.264 + AAC MP4, then you download it or send it through your share sheet.</p>
+              </article>
+            </div>
+            <div class="trust-row" aria-label="Privacy and tech">
+              <div><span aria-hidden="true">🔒</span><strong>Your photos never leave your device</strong><small>Everything runs locally in your browser.</small></div>
+              <div><span aria-hidden="true">🎵</span><strong>Real, original music</strong><small>Six original instrumentals, made in-house with our own synth.</small></div>
+              <div><span aria-hidden="true">📦</span><strong>No watermark across the middle</strong><small>Just a tiny credit badge and your cast.</small></div>
+              <div><span aria-hidden="true">♾️</span><strong>Free, no account</strong><small>No trial, no card, no “export” paywall.</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="trends-section" id="trends">
+          <div class="trends-glow trends-glow-a" aria-hidden="true"></div>
+          <div class="trends-glow trends-glow-b" aria-hidden="true"></div>
+          <div class="container">
+            <div class="trends-grid">
+              <div class="trends-intro">
+                <p class="kicker pink">TREND PULSE · DECEMBER 2026</p>
+                <h2>Trending sounds,<br />minus the copyright headache.</h2>
+                <p class="trends-lead">
+                  We checked the TikTok charts on <strong>December 20–21, 2026</strong>, pulled out the five loudest trend
+                  signals, and turned each one into an original banger. You get the vibe and the timing — without
+                  stealing anybody's recording.
+                </p>
+                <ul class="trend-rules">
+                  <li>
+                    <span class="rule-icon" aria-hidden="true">🎛️</span>
+                    <div><strong>Sound, not samples.</strong><span>Every drum, bassline and sax note is synthesized with our own Web Audio studio — never a copyrighted recording.</span></div>
+                  </li>
+                  <li>
+                    <span class="rule-icon" aria-hidden="true">⚡</span>
+                    <div><strong>Trend shape, original hook.</strong><span>We borrow tempo, mood and structure — never the copyrighted song or lyrics.</span></div>
+                  </li>
+                  <li>
+                    <span class="rule-icon" aria-hidden="true">🎧</span>
+                    <div><strong>Your soundtrack is welcome.</strong><span>Have the real sound and the rights? Upload your audio in the studio and it plays over the video.</span></div>
+                  </li>
+                </ul>
+                <div class="trends-cta-row">
+                  <button class="btn btn-primary" type="button" data-open-studio="funk"><span aria-hidden="true">📿</span> Try Funk It Up</button>
+                  <button class="btn btn-ghost" type="button" data-open-studio="sax"><span aria-hidden="true">🎷</span> Try Saxophone Situation</button>
+                </div>
+                <p class="trends-stamp">Chart check: Tokchart · Rising Trends · YoTrends · Endless · Virlo · Trenmo</p>
+              </div>
+
+              <div class="trend-list" id="trend-list"></div>
+            </div>
+
+            <div class="trend-sources" id="trend-sources">
+              <h3>Sources we checked</h3>
+              <div class="source-chips" id="source-chips"></div>
+              <p class="sources-note">
+                Chart data moves fast. These signals reflect the week of December 20, 2026. We are not affiliated with
+                TikTok or any artist named. Trend names are cited for commentary and research only.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="final-cta" id="faq">
+          <div class="container final-cta-inner">
+            <div class="final-cta-copy">
+              <p class="kicker dark">READY WHEN YOU ARE</p>
+              <h2>Your group chat<br />is not ready.</h2>
+              <p>
+                Make a 24-second music video with your people in it. Export the MP4. Send it to everybody.
+                Total damage: $0.
+              </p>
+              <div class="hero-cta">
+                <button class="btn btn-ink btn-large" type="button" data-open-studio><span aria-hidden="true">🎬</span> Make a video — free</button>
+                <button class="btn btn-outline-dark btn-large" type="button" data-open-studio="sax">Try a trending banger</button>
+              </div>
+              <div class="cta-stickers" aria-hidden="true">
+                <span>NO SIGN-UP</span><span>NO APP</span><span>NO SUBSCRIPTION</span>
+              </div>
+            </div>
+            <div class="faq-list">
+              <h3>Good to know</h3>
+              <details open>
+                <summary>Is it really free?</summary>
+                <p>Yes. No account, no card, no subscription. The songs are original instrumentals made with our own synth, and the export runs on your device, so there is nothing for us to charge you for.</p>
+              </details>
+              <details>
+                <summary>Why original songs instead of the actual TikTok tracks?</summary>
+                <p>Because copying trending recordings would step on copyright. Each banger borrows the tempo, mood and structure of a December 2026 trend and pairs it with original music and joke lyrics. If you have the rights to a track, upload it in the studio and use it instead.</p>
+              </details>
+              <details>
+                <summary>Will MP4 export work on my device?</summary>
+                <p>Current Chrome, Edge and Safari can encode H.264 video directly in the browser, paired with AAC audio (or Opus when a browser has no AAC encoder). The studio checks your encoders before you start. Desktop is fastest; recent phones work too.</p>
+              </details>
+              <details>
+                <summary>Do my photos get uploaded anywhere?</summary>
+                <p>No. Photos are cropped and drawn on a canvas inside your browser. Your last setup is saved in this browser's local storage so you can come back to it — nothing is sent to a server.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ══════════════════ STUDIO VIEW ══════════════════ -->
+      <section id="studio-view" class="view studio" hidden aria-label="Chaos Studio video maker">
+        <div class="container studio-container">
+          <div class="studio-head">
+            <div>
+              <p class="kicker lime">THE CHAOS STUDIO</p>
+              <h1 class="studio-title">Make your masterpiece.</h1>
+            </div>
+            <div class="studio-head-actions">
+              <button class="btn btn-ghost btn-small" type="button" id="studio-back"><span aria-hidden="true">←</span> Home</button>
+              <button class="btn btn-ghost btn-small" type="button" id="studio-shuffle"><span aria-hidden="true">🎲</span> Surprise me</button>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <div class="stage-col">
+              <div class="stage-shell" id="stage-shell" data-format="landscape">
+                <div class="stage-canvas-wrap">
+                  <canvas id="stage-canvas" width="1280" height="720" aria-label="Video preview"></canvas>
+                </div>
+                <div class="stage-status" id="stage-status" hidden role="status">
+                  <span class="spinner" aria-hidden="true"></span><span id="stage-status-text">Warming up the beat…</span>
+                </div>
+                <span class="stage-format-tag" id="stage-format-tag">16:9 · 1280×720</span>
+              </div>
+
+              <div class="transport" aria-label="Playback controls">
+                <button class="icon-btn" id="btn-restart" type="button" aria-label="Restart video" title="Restart">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8V3h5M5.6 7.2A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="play-btn" id="btn-play" type="button" aria-label="Play video" title="Play">
+                  <span id="play-icon" aria-hidden="true"><span class="play-tri"></span></span>
+                </button>
+                <div class="timeline-wrap">
+                  <input type="range" id="timeline" class="timeline" min="0" max="24" step="0.01" value="0" aria-label="Video position" />
+                  <div class="timeline-meta">
+                    <span id="time-current">0:00</span>
+                    <span id="now-playing">Disco Fever · original banger</span>
+                    <span id="time-total">0:24</span>
+                  </div>
+                </div>
+                <button class="icon-btn" id="btn-mute" type="button" aria-label="Mute preview" aria-pressed="false" title="Mute preview">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path class="mute-x" d="m16.5 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </button>
+                <button class="icon-btn" id="btn-loop" type="button" aria-label="Loop video" aria-pressed="false" title="Loop video">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2.5 20.5 6 17 9.5M20 6H7a3.5 3.5 0 0 0-3.5 3.5V11M7 21.5 3.5 18 7 14.5M4 18h13a3.5 3.5 0 0 0 3.5-3.5V13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+
+              <div class="lyric-strip" id="lyric-strip" aria-label="Jump to lyric"></div>
+
+              <div class="stage-note">
+                <span aria-hidden="true">👀</span>
+                <span>Scrub or tap a lyric to jump around. Export renders the same frames in crisp HD — your photos never leave this device.</span>
+              </div>
+            </div>
+
+            <aside class="control-col" aria-label="Video settings">
+              <div class="step-tabs" role="tablist" aria-label="Editing steps">
+                <button class="step-tab is-active" role="tab" id="tab-cast" data-step="cast" aria-selected="true" aria-controls="panel-cast" type="button"><span class="step-num">1</span>Cast</button>
+                <button class="step-tab" role="tab" id="tab-song" data-step="song" aria-selected="false" aria-controls="panel-song" type="button"><span class="step-num">2</span>Banger</button>
+                <button class="step-tab" role="tab" id="tab-details" data-step="details" aria-selected="false" aria-controls="panel-details" type="button"><span class="step-num">3</span>Details</button>
+              </div>
+
+              <div class="control-panels">
+                <section class="control-panel" id="panel-cast" role="tabpanel" aria-labelledby="tab-cast" data-step="cast">
+                  <div class="panel-head">
+                    <h2>Who's starring?</h2>
+                    <p id="cast-hint">This banger needs 4 faces.</p>
+                  </div>
+                  <div class="cast-grid" id="cast-grid"></div>
+                  <div class="panel-row">
+                    <button class="btn btn-ghost btn-small" id="btn-demo-cast" type="button"><span aria-hidden="true">✨</span> Use demo cast</button>
+                    <span class="mini-note">JPG, PNG or WebP</span>
+                  </div>
+                  <button class="btn btn-primary btn-block js-next" data-next="song" type="button">Next: pick your banger <span aria-hidden="true">→</span></button>
+                </section>
+
+                <section class="control-panel" id="panel-song" role="tabpanel" aria-labelledby="tab-song" data-step="song" hidden>
+                  <div class="panel-head">
+                    <h2>Pick your banger</h2>
+                    <p>Six originals. Pick your chaos level.</p>
+                  </div>
+                  <div class="song-list" id="song-list" role="radiogroup" aria-label="Songs"></div>
+                  <div class="custom-audio" id="custom-audio-box">
+                    <div class="custom-audio-copy">
+                      <strong>Got your own track?</strong>
+                      <span>Upload audio you have the rights to. We use 8–30 seconds.</span>
+                    </div>
+                    <button class="btn btn-ghost btn-small" id="btn-upload-audio" type="button">Upload audio</button>
+                  </div>
+                  <button class="btn btn-primary btn-block js-next" data-next="details" type="button">Next: add the dedication <span aria-hidden="true">→</span></button>
+                </section>
+
+                <section class="control-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details" data-step="details" hidden>
+                  <div class="panel-head">
+                    <h2>Make it personal</h2>
+                    <p>These names show up in the video and end card.</p>
+                  </div>
+                  <div class="field-grid">
+                    <label class="field">
+                      <span>Who's it for?</span>
+                      <input id="input-to" type="text" maxlength="22" placeholder="Bestie" autocomplete="off" spellcheck="false" />
+                    </label>
+                    <label class="field">
+                      <span>Who's it from?</span>
+                      <input id="input-from" type="text" maxlength="24" placeholder="Your Secret Santa" autocomplete="off" spellcheck="false" />
+                    </label>
+                    <label class="field field-wide">
+                      <span>P.S. <em>optional</em></span>
+                      <input id="input-ps" type="text" maxlength="72" placeholder="You're welcome in advance." autocomplete="off" />
+                    </label>
+                  </div>
+
+                  <fieldset class="format-field">
+                    <legend>Choose your format</legend>
+                    <div class="format-options" id="format-options"></div>
+                  </fieldset>
+
+                  <div class="export-summary" id="export-summary"></div>
+                  <button class="btn btn-export btn-block" id="btn-open-export" type="button">
+                    <span class="btn-export-icon" aria-hidden="true">⬇</span> Export MP4 <span class="btn-export-meta">24 sec · HD</span>
+                  </button>
+                  <p class="mini-note center">Free forever · No sign-up · Rendered in your browser</p>
+                </section>
+              </div>
+
+              <div class="control-foot">
+                <span class="save-state" id="save-state"><span aria-hidden="true">●</span> Saved on this device</span>
+                <button class="btn btn-ghost btn-small" id="btn-reset" type="button">Reset</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="JibJab Alternative home">
+            <span class="brand-mark" aria-hidden="true">JJ!</span>
+            <span class="brand-text">JibJab <em>Alternative</em></span>
+          </a>
+          <p>Funny music videos with your faces in them. Made for group chats, birthdays, and people who take nothing seriously.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="#templates">All bangers</a>
+          <a href="#trends">Trend Pulse</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">Good to know</a>
+        </div>
+        <div class="footer-links">
+          <h4>Behind the scenes</h4>
+          <a href="https://github.com/TheCodersNook/jibjab-alternative" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a href="https://github.com/TheCodersNook/jibjab-alternative/blob/main/docs/RESEARCH.md" target="_blank" rel="noopener">Research notes ↗</a>
+          <button class="link-btn footer-link-btn" type="button" data-open-studio>Open the studio</button>
+        </div>
+      </div>
+      <div class="container footer-legal">
+        <p>
+          © 2026 JibJab Alternative. Not affiliated with, endorsed by, or connected to JibJab or TikTok. JibJab is a
+          trademark of its owner. All songs are original; trend names are cited for commentary and research.
+        </p>
+        <p>Your photos stay on your device. Export runs in your browser with Canvas, Web Audio and WebCodecs.</p>
+      </div>
+    </footer>
+
+    <!-- ══════════════════ HIDDEN FILE INPUTS ══════════════════ -->
+    <input type="file" id="face-file-input" accept="image/*" hidden />
+    <input type="file" id="audio-file-input" accept="audio/*" hidden />
+
+    <!-- ══════════════════ CROP DIALOG ══════════════════ -->
+    <dialog id="crop-dialog" class="modal" aria-labelledby="crop-title">
+      <div class="modal-card crop-card">
+        <button class="modal-close" type="button" data-close-dialog="crop-dialog" aria-label="Close crop dialog">✕</button>
+        <p class="kicker pink">CENTER THE STAR</p>
+        <h2 id="crop-title">Frame that face</h2>
+        <p class="modal-lead">Drag to move the photo. Zoom until your face fills the circle.</p>
+        <div class="crop-stage">
+          <canvas id="crop-canvas" width="320" height="320" aria-label="Crop preview; drag to reposition"></canvas>
+          <div class="crop-ring" aria-hidden="true"></div>
+        </div>
+        <label class="crop-zoom">
+          <span>Zoom</span>
+          <input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1" />
+          <output id="crop-zoom-value">1.0×</output>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="crop-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="crop-apply" type="button">Use this face <span aria-hidden="true">✓</span></button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ══════════════════ CAMERA DIALOG ══════════════════ -->
+    <dialog id="camera-dialog" class="modal" aria-labelledby="camera-title">
+      <div class="modal-card camera-card">
+        <button class="modal-close" type="button" data-close-dialog="camera-dialog" aria-label="Close camera">✕</button>
+        <p class="kicker pink">SELFIE MODE</p>
+        <h2 id="camera-title">Say cheese (or chaos)</h2>
+        <p class="modal-lead" id="camera-lead">Center your face in the circle. Good light helps!</p>
+        <div class="camera-stage">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <div class="camera-frame" aria-hidden="true"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="camera-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="camera-snap" type="button" disabled><span aria-hidden="true">📸</span> Snap</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ══════════════════ EXPORT DIALOG ══════════════════ -->
+    <dialog id="export-dialog" class="modal export-modal" aria-labelledby="export-title">
+      <div class="modal-card export-card" id="export-card">
+        <button class="modal-close" id="export-close" type="button" data-close-dialog="export-dialog" aria-label="Close export dialog">✕</button>
+
+        <div class="export-step" data-export-step="setup">
+          <p class="kicker pink">FINAL STEP</p>
+          <h2 id="export-title">Export your masterpiece</h2>
+          <p class="modal-lead">Rendered right here in your browser as H.264 video + AAC audio (or Opus on browsers without an AAC encoder). No upload, no sign-up, no surprise watermark.</p>
+          <div class="export-grid">
+            <div class="export-preview-box">
+              <canvas id="export-poster-canvas" width="640" height="360" aria-label="Video thumbnail"></canvas>
+              <span class="export-format-chip" id="export-format-chip">16:9</span>
+            </div>
+            <div class="export-facts">
+              <div class="export-fact"><span>Starring</span><strong id="export-fact-cast">4 faces</strong></div>
+              <div class="export-fact"><span>Banger</span><strong id="export-fact-song">Disco Fever</strong></div>
+              <div class="export-fact"><span>Audio</span><strong id="export-fact-audio">Original song</strong></div>
+              <div class="export-fact"><span>Format</span><strong id="export-fact-format">16:9 · 1280×720 · 30 fps</strong></div>
+              <div class="export-fact"><span>Length</span><strong id="export-fact-length">24 seconds</strong></div>
+            </div>
+          </div>
+          <div class="export-support" id="export-support-note"></div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-close-dialog="export-dialog">Keep editing</button>
+            <button class="btn btn-export" id="btn-start-export" type="button"><span class="btn-export-icon" aria-hidden="true">⬇</span> Export MP4</button>
+          </div>
+        </div>
+
+        <div class="export-step" data-export-step="progress" hidden>
+          <p class="kicker pink">ROLLING…</p>
+          <h2>Your video is baking</h2>
+          <div class="export-progress-art" aria-hidden="true">
+            <div class="vinyl"><span>💿</span></div>
+            <div class="cook-stickers"><span>🎬</span><span>🎵</span><span>✨</span></div>
+          </div>
+          <div class="progress-bar" id="export-progress-bar" role="progressbar" aria-label="Export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="export-progress-fill"></span>
+          </div>
+          <p class="export-progress-text" id="export-progress-text" aria-live="polite">Warming up the encoder…</p>
+          <p class="mini-note center">Keep this tab open while the frames render. A 24-second video usually takes 10–30 seconds.</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="btn-cancel-export" type="button">Cancel export</button>
+          </div>
+        </div>
+
+        <div class="export-step" data-export-step="done" hidden>
+          <p class="kicker lime">FRESH OUT THE OVEN</p>
+          <h2 id="export-done-title">Your MP4 is ready to ruin group chats</h2>
+          <div class="export-result-grid">
+            <div class="export-video-box">
+              <video id="export-video" controls playsinline preload="metadata" aria-label="Exported video preview"></video>
+            </div>
+            <div class="export-result-side">
+              <p class="export-done-copy" id="export-done-copy">Ready to send.</p>
+              <div class="export-done-actions">
+                <button class="btn btn-export btn-block" id="btn-download-export" type="button">
+                  <span class="btn-export-icon" aria-hidden="true">⬇</span> Download MP4 <span class="btn-export-meta" id="export-size-label"></span>
+                </button>
+                <button class="btn btn-primary btn-block" id="btn-share-export" type="button"><span aria-hidden="true">📲</span> Share video</button>
+                <button class="btn btn-ghost btn-block" id="btn-copy-caption" type="button"><span aria-hidden="true">📋</span> Copy caption</button>
+              </div>
+              <div class="share-links">
+                <a class="share-link" id="share-sms" href="#">💬 Text it</a>
+                <a class="share-link" id="share-email" href="#">✉️ Email it</a>
+                <a class="share-link" id="share-whatsapp" href="#" target="_blank" rel="noopener">🟢 WhatsApp</a>
+              </div>
+              <p class="mini-note">Download the MP4 first, then attach it in your favorite app. On supported phones, <strong>Share video</strong> attaches the file for you.</p>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="btn-export-again" type="button">Make another</button>
+            <button class="btn btn-primary" type="button" data-close-dialog="export-dialog">Back to studio</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
