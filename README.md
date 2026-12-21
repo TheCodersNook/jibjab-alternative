@@ -9,12 +9,13 @@
 
 - **Six Christmas carols** — each one 24 seconds long, with its own cartoon worlds, choreography, karaoke lyrics, and end card. Every clip is a three-stop field trip: the cast enters one set, conga-snakes into a second, then hits a third for a high-kick finale, with camera pans, a travel-wipe transition, spins, leaps, comic call-outs and confetti. The melodies and traditional lyrics are in the public domain. The backing tracks are real recordings from Wikimedia Commons — four public-domain recordings and two Creative Commons tracks by Kevin MacLeod — clipped to 24 seconds, credited on the site, and listed under [Audio credits and licences](#audio-credits-and-licences).
 - **1–5 faces per video** — upload JPG/PNG/WebP photos and frame each face with the drag-and-zoom crop tool, or take a selfie. A demo cast is ready if you just want to play.
+- **One group photo, every face found automatically** — upload a single group shot and tap **Find faces**. Face detection runs locally in the browser (MediaPipe Tasks Vision + BlazeFace models, about 4 MB downloaded once with the site), boxes each face it finds, and auto-zooms each crop to fit. You then choose which face plays each role by tapping a face in the photo or using the role menus. If detection finds nobody, you can still crop the photo by hand.
 - **Personal dedication** — names for "who's it for" and "who's it from", plus an optional P.S., show up in the starring badge, lyric lines, and end card.
 - **Three formats** — vertical 9:16 (720×1280), square 1:1 (1080×1080), and wide 16:9 (1280×720).
 - **Real MP4 export, on your device** — Canvas 2D frames are encoded with WebCodecs H.264 at 30 fps and muxed with `mp4-muxer`. Audio is AAC when the browser has an AAC encoder, and automatically falls back to Opus-in-MP4 when it does not.
 - **Download, share sheet, caption and links** — download the file, use the native share sheet on supported devices, copy a ready-made caption, or open pre-filled Text / Email / WhatsApp links.
 - **Use your own audio (optional)** — upload a track you have the rights to; the studio uses 8–30 seconds and rescales the lyrics timeline to match.
-- **Stays on your device** — no account, no uploads, no backend. Photos and settings stay in browser memory and `localStorage`.
+- **Stays on your device** — no account, no uploads, no backend. Photos, face detection and settings stay in the browser; nothing is sent to a server. Photos persist only in browser memory and `localStorage`.
 
 ## The six carols
 
@@ -54,6 +55,7 @@ The clips are also tagged with title, artist, copyright and source metadata. The
 - **Rendering:** `src/render/` draws every frame procedurally on Canvas 2D at 1280×720, 720×1280, or 1080×1080 — animated characters with your photo faces, three pannable sets per carol, scene props, karaoke lyric, and end card. `choreo.js` holds the show routes (which sets each carol visits, in order), camera moves, and the per-act dance formations (entrance, conga snake, orbit, kickline, spin-leap finale).
 - **Audio:** `src/audio/tracks.js` fetches and decodes the six clips in `public/audio/*.mp3` (48 kHz stereo, 24.0 s, about 577 KB each). If a clip is missing or cannot be decoded, it falls back to the live `OfflineAudioContext` synth in `src/audio/songs.js` and `src/audio/studio.js`, which is kept only as a fallback. `src/audio/audio.js` handles decoding uploads and synchronized preview playback. Vocal clips (`lastSlice`, `funk`) use lyric timings synced to the sung words; the instrumental clips use evenly spaced lines as reading cues.
 - **Export:** `src/export/mp4.js` renders the same frame function used by the preview into a `VideoEncoder` (H.264, `avc1.42001f`-style baseline with level chosen by the encoder), encodes the audio to AAC when possible and otherwise to Opus, muxes with `mp4-muxer`, and produces a `Blob` MP4. The studio probes the browser's codecs before enabling export and tells the user which audio codec will be used.
+- **Face finder:** `src/face/detect.js` lazy-loads `@mediapipe/tasks-vision` and a local WASM runtime plus two BlazeFace TFLite models from `public/mediapipe/`. Both the short-range and full-range models run on a downscaled copy of the photo; overlapping results are merged, tiny background faces are ignored, and the remaining boxes are sorted left-to-right into rows. `makeFaceCrop` expands each box into a centred square (1.42× the face size), nudges it using eye and mouth keypoints, clamps it to the photo, and writes a 512×512 JPEG for the cast slot. The selected face is mapped to the role chosen in the picker dialog; photos never leave the page.
 - **UI:** vanilla JavaScript and CSS, no framework. Vite 8 builds a fully static site with a relative base so it works from any GitHub Pages project path.
 
 ## Run locally
@@ -83,10 +85,12 @@ src/
   render/
     draw.js, props.js, characters.js, scenes.js, choreo.js, engine.js
                         Procedural Canvas 2D video renderer (routes, camera, dance math, scenes, frame compositor)
+  face/detect.js        Local group-photo face detection + auto-fit face crops
   export/mp4.js         WebCodecs H.264/AAC/Opus + mp4-muxer export
 public/
   audio/*.mp3           Six 24-second carol clips (48 kHz stereo, 192 kbps)
   demo/*.jpg            Demo cast portraits
+  mediapipe/            MediaPipe WASM runtime + BlazeFace models (Apache-2.0, licence included)
   favicon.svg, .nojekyll
 docs/RESEARCH.md        JibJab research + carol history + recording credits
 ```
@@ -107,3 +111,5 @@ This project is not affiliated with, endorsed by, or connected to JibJab. JibJab
 ## License
 
 [MIT](LICENSE) covers the project's code and original artwork. The bundled recordings keep their own status: four are public-domain recordings and two are Creative Commons Attribution clips by Kevin MacLeod. If you reuse the clips, keep the attribution above (including the licence links) and note that the recordings were edited.
+
+Group-photo face detection uses [Google MediaPipe Tasks Vision](https://ai.google.dev/edge/mediapipe/solutions/vision/face_detector) and its BlazeFace short-range and full-range TFLite models, licensed under Apache-2.0. The runtime and model files are redistributed unmodified in `public/mediapipe/`, with the licence text in `public/mediapipe/LICENSE`.

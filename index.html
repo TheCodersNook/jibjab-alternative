@@ -175,7 +175,7 @@
                 <span class="step-big" aria-hidden="true">02</span>
                 <div class="step-emoji" aria-hidden="true">🤳</div>
                 <h3>Feed it faces</h3>
-                <p>Upload 1–5 photos or take a selfie. Drag and zoom to frame each face. Not ready? Use the demo cast and swap yourself in later.</p>
+                <p>Upload 1–5 photos, take a selfie, or drop in one group photo and let the face finder pick everyone out. Not ready? Use the demo cast and swap yourself in later.</p>
               </article>
               <article class="step-card" style="--step: #38d6ff">
                 <span class="step-big" aria-hidden="true">03</span>
@@ -290,7 +290,11 @@
               </details>
               <details>
                 <summary>Do my photos get uploaded anywhere?</summary>
-                <p>No. Photos are cropped and drawn on a canvas inside your browser. Your last setup is saved in this browser's local storage so you can come back to it — nothing is sent to a server.</p>
+                <p>No. Photos are cropped and drawn on a canvas inside your browser. Even group-photo face finding runs on your device. Your last setup is saved in this browser's local storage so you can come back to it — nothing is sent to a server.</p>
+              </details>
+              <details>
+                <summary>How does the group photo face finder work?</summary>
+                <p>Upload one group shot and tap “Find faces”. A small face-detection model downloaded with this site runs inside your browser, boxes every face it finds, and zooms each crop to fit. You then choose which face plays each role before anything changes in the video. Your photo is never uploaded.</p>
               </details>
             </div>
           </div>
@@ -366,6 +370,13 @@
                   <div class="panel-head">
                     <h2>Who's starring?</h2>
                     <p id="cast-hint">This carol needs 4 faces.</p>
+                  </div>
+                  <div class="group-photo-box" id="group-photo-box">
+                    <div class="group-photo-copy">
+                      <strong><span aria-hidden="true">👥</span> Everyone in one photo?</strong>
+                      <span>Upload a group shot. We find each face, you pick who goes where, and we zoom in to fit.</span>
+                    </div>
+                    <button class="btn btn-ghost btn-small" id="btn-group-photo" type="button">Find faces</button>
                   </div>
                   <div class="cast-grid" id="cast-grid"></div>
                   <div class="panel-row">
@@ -476,7 +487,41 @@
 
     <!-- ══════════════════ HIDDEN FILE INPUTS ══════════════════ -->
     <input type="file" id="face-file-input" accept="image/*" hidden />
+    <input type="file" id="group-file-input" accept="image/*" hidden />
     <input type="file" id="audio-file-input" accept="audio/*" hidden />
+
+    <!-- ══════════════════ FACE PICKER DIALOG ══════════════════ -->
+    <dialog id="faces-dialog" class="modal" aria-labelledby="faces-title">
+      <div class="modal-card faces-card">
+        <button class="modal-close" type="button" data-close-dialog="faces-dialog" aria-label="Close face picker">✕</button>
+        <p class="kicker pink">GROUP PHOTO MAGIC</p>
+        <h2 id="faces-title">Pick who goes where</h2>
+        <p class="modal-lead" id="faces-lead">Finding faces…</p>
+        <div class="faces-layout">
+          <div class="faces-photo-col">
+            <div class="faces-photo-wrap" id="faces-photo-wrap">
+              <canvas id="faces-canvas" width="640" height="420" aria-label="Group photo with numbered faces; tap a face to assign it to the highlighted role"></canvas>
+              <div class="faces-loading" id="faces-loading" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="faces-loading-text">Finding faces…</span>
+              </div>
+            </div>
+            <p class="faces-photo-hint" id="faces-photo-hint">Your photo stays on this device.</p>
+          </div>
+          <div class="faces-roles-col">
+            <div class="faces-now" id="faces-now" hidden>Picking for <strong id="faces-now-role">Role</strong></div>
+            <div class="faces-roles" id="faces-roles"></div>
+          </div>
+        </div>
+        <div class="modal-actions faces-actions">
+          <button class="btn btn-ghost btn-small" id="faces-repick" type="button">Choose another photo</button>
+          <button class="btn btn-ghost btn-small" id="faces-manual" type="button">Crop by hand</button>
+          <span class="faces-actions-spacer"></span>
+          <button class="btn btn-ghost" id="faces-cancel" type="button">Cancel</button>
+          <button class="btn btn-primary" id="faces-apply" type="button" disabled>Use these faces <span aria-hidden="true">✓</span></button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ══════════════════ CROP DIALOG ══════════════════ -->
     <dialog id="crop-dialog" class="modal" aria-labelledby="crop-title">

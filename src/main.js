@@ -8,6 +8,7 @@ import { ensureFonts } from './render/draw.js';
 import { getBuiltInTrack } from './audio/tracks.js';
 import { Player, decodeAudioFile, renderAudioForExport } from './audio/audio.js';
 import { exportMP4, getExportSupport, getAudioExportMode, exportFilename } from './export/mp4.js';
+import { detectFaces, makeFaceCrop } from './face/detect.js';
 
 // ───────────────────────────── DOM shortcuts ─────────────────────────────
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -60,6 +61,21 @@ const btnReset = byId('btn-reset');
 const saveState = byId('save-state');
 
 const faceFileInput = byId('face-file-input');
+const btnGroupPhoto = byId('btn-group-photo');
+const groupFileInput = byId('group-file-input');
+const facesDialog = byId('faces-dialog');
+const facesCanvas = byId('faces-canvas');
+const facesLead = byId('faces-lead');
+const facesLoading = byId('faces-loading');
+const facesLoadingText = byId('faces-loading-text');
+const facesNow = byId('faces-now');
+const facesNowRole = byId('faces-now-role');
+const facesRoles = byId('faces-roles');
+const facesPhotoHint = byId('faces-photo-hint');
+const facesRepick = byId('faces-repick');
+const facesManual = byId('faces-manual');
+const facesCancel = byId('faces-cancel');
+const facesApply = byId('faces-apply');
 const audioFileInput = byId('audio-file-input');
 const cropDialog = byId('crop-dialog');
 const cropCanvas = byId('crop-canvas');
@@ -647,7 +663,7 @@ function renderCast() {
     slot.append(role, photoBtn, actions);
     castGrid.appendChild(slot);
   }
-  castHint.textContent = `${t.title} needs ${count === 1 ? '1 face' : `${count} faces`}. Tap any photo to swap it — or keep the demo cast and just hit play.`;
+  castHint.textContent = `${t.title} needs ${count === 1 ? '1 face' : `${count} faces`}. Tap a photo to swap it, try “Find faces” with one group shot, or keep the demo cast.`;
 }
 
 // ───────────────────────────── Studio: song list ─────────────────────────────
@@ -1195,6 +1211,16 @@ function setCastPhoto(index, dataUrl, message) {
   toast(message);
 }
 
+function setCastPhotos(updates, message) {
+  for (const [index, dataUrl] of updates) state.cast[index] = { src: dataUrl };
+  renderCast();
+  preloadCastImages().then((ok) => {
+    if (ok) requestStagePaint(true);
+  });
+  scheduleSave();
+  toast(message);
+}
+
 async function handleFaceFile(file, index) {
   if (!file) return;
   if (file.type && !file.type.startsWith('image/')) {
@@ -1356,6 +1382,363 @@ function bindCropDialog() {
     e.preventDefault();
     setCropZoom(cropState.zoom + (e.deltaY < 0 ? 0.08 : -0.08));
   }, { passive: false });
+}
+
+// ───────────────────────────── Cast photos: group face finder ─────────────────────────────
+const FACES_CANVAS_MAX = 720;
+let groupPhotoToken = 0;
+let groupPhotoState = null;
+
+function decodeImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      const img = new Image();
+      img.onload = () => resolve({ dataUrl, img });
+      img.onerror = () => reject(new Error('decode failed'));
+      img.src = dataUrl;
+    };
+    reader.onerror = () => reject(new Error('read failed'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function pathRoundRect(g, x, y, w, h, r) {
+  const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+  g.beginPath();
+  g.moveTo(x + rad, y);
+  g.arcTo(x + w, y, x + w, y + h, rad);
+  g.arcTo(x + w, y + h, x, y + h, rad);
+  g.arcTo(x, y + h, x, y, rad);
+  g.arcTo(x, y, x + w, y, rad);
+  g.closePath();
+}
+
+function drawFacesCanvas() {
+  const st = groupPhotoState;
+  if (!st) return;
+  const g = facesCanvas.getContext('2d');
+  const CW = st.canvasW;
+  const CH = st.canvasH;
+  g.clearRect(0, 0, CW, CH);
+  g.fillStyle = '#140b28';
+  g.fillRect(0, 0, CW, CH);
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(st.img, 0, 0, CW, CH);
+  if (!st.faces.length) return;
+  const sx = CW / st.iw;
+  const sy = CH / st.ih;
+  g.textBaseline = 'middle';
+  st.faces.forEach((f, i) => {
+    const bx = f.x * sx;
+    const by = f.y * sy;
+    const bw = f.w * sx;
+    const bh = f.h * sy;
+    const roleIdxs = [];
+    st.assignments.forEach((a, r) => { if (a === i) roleIdxs.push(r); });
+    const assigned = roleIdxs.length > 0;
+    const activeHit = roleIdxs.includes(st.activeRole);
+    const pad = Math.max(4, Math.min(8, bw * 0.03));
+    const rad = Math.max(10, Math.min(20, bh * 0.12));
+    pathRoundRect(g, bx - pad, by - pad, bw + pad * 2, bh + pad * 2, rad);
+    if (assigned) {
+      g.fillStyle = activeHit ? 'rgba(183,255,60,0.15)' : 'rgba(255,79,163,0.12)';
+      g.fill();
+    }
+    g.lineWidth = activeHit ? 6 : 4;
+    g.strokeStyle = activeHit ? '#B7FF3C' : assigned ? '#FF4FA3' : '#FFF6E9';
+    g.stroke();
+
+    // Number badge in the top-left corner of the face box.
+    const br = Math.max(13, Math.min(19, Math.min(bw, bh) * 0.115));
+    const nx = Math.min(CW - br - 3, Math.max(br + 3, bx - pad + br + 3));
+    const ny = Math.min(CH - br - 3, Math.max(br + 3, by - pad + br + 3));
+    g.beginPath();
+    g.arc(nx, ny, br, 0, Math.PI * 2);
+    g.fillStyle = activeHit ? '#B7FF3C' : assigned ? '#FF4FA3' : '#0E081C';
+    g.fill();
+    if (!activeHit && !assigned) {
+      g.lineWidth = 2.5;
+      g.strokeStyle = 'rgba(255,246,233,0.75)';
+      g.stroke();
+    }
+    g.fillStyle = activeHit || assigned ? '#0E081C' : '#FFF6E9';
+    g.font = `800 ${Math.round(br * 1.15)}px system-ui, sans-serif`;
+    g.textAlign = 'center';
+    g.fillText(String(i + 1), nx, ny + 1);
+  });
+}
+
+function renderFacesRoles() {
+  const st = groupPhotoState;
+  if (!st) return;
+  const t = currentTemplate();
+  facesRoles.innerHTML = '';
+  st.assignments.forEach((_, i) => {
+    const row = document.createElement('div');
+    row.className = 'faces-role';
+    row.dataset.faceRole = String(i);
+    row.title = 'Click to pick a face from the photo for this role';
+
+    const preview = document.createElement('span');
+    preview.className = 'faces-role-preview';
+    const pimg = document.createElement('img');
+    pimg.alt = '';
+    pimg.draggable = false;
+    preview.appendChild(pimg);
+
+    const info = document.createElement('span');
+    info.className = 'faces-role-info';
+    const name = document.createElement('strong');
+    name.textContent = t.roles[i] || `Guest ${i + 1}`;
+    const status = document.createElement('span');
+    status.className = 'faces-role-status';
+    info.append(name, status);
+
+    const sel = document.createElement('select');
+    sel.className = 'faces-role-select';
+    sel.setAttribute('aria-label', `Face for ${t.roles[i] || `guest ${i + 1}`}`);
+    const keep = document.createElement('option');
+    keep.value = '';
+    keep.textContent = 'Keep current';
+    sel.appendChild(keep);
+    st.faces.forEach((__, k) => {
+      const opt = document.createElement('option');
+      opt.value = String(k);
+      opt.textContent = `Face ${k + 1}`;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => {
+      assignFace(i, sel.value === '' ? null : Number(sel.value), false);
+    });
+
+    row.addEventListener('click', (e) => {
+      if (e.target.closest('select')) return;
+      setActiveRole(i);
+    });
+    row.addEventListener('focusin', () => setActiveRole(i));
+    row.append(preview, info, sel);
+    facesRoles.appendChild(row);
+  });
+  updateFacesUI();
+}
+
+function updateFacesUI() {
+  const st = groupPhotoState;
+  if (!st) return;
+  const t = currentTemplate();
+  $$('.faces-role', facesRoles).forEach((row, i) => {
+    const a = st.assignments[i];
+    row.classList.toggle('is-active', i === st.activeRole);
+    row.classList.toggle('is-assigned', a != null);
+    const img = $('.faces-role-preview img', row);
+    const src = a != null && st.crops[a] ? st.crops[a] : (state.cast[i]?.src || DEMO_CAST[i % DEMO_CAST.length].src);
+    if (img.getAttribute('src') !== src) img.src = src;
+    $('.faces-role-status', row).textContent = a != null ? `Face ${a + 1} will play this role` : 'Keeps the current photo';
+    const sel = $('select', row);
+    sel.value = a != null ? String(a) : '';
+    sel.disabled = st.loading || !st.faces.length;
+  });
+  facesNowRole.textContent = t.roles[st.activeRole] || `Guest ${st.activeRole + 1}`;
+  facesNow.hidden = st.loading || !st.faces.length;
+  const picked = st.assignments.filter((a) => a != null).length;
+  facesApply.disabled = st.loading || picked === 0;
+  facesApply.innerHTML = `Put ${picked === 0 ? 'faces' : picked === 1 ? 'this face' : `${picked} faces`} in the video <span aria-hidden="true">✓</span>`;
+  facesCanvas.style.cursor = st.loading || !st.faces.length ? 'default' : 'pointer';
+  if (st.loading) {
+    facesPhotoHint.textContent = 'Your photo stays on this device.';
+  } else if (st.error) {
+    facesPhotoHint.textContent = 'Tap “Crop by hand” to frame a face yourself.';
+  } else if (!st.faces.length) {
+    facesPhotoHint.textContent = 'No faces found. Try “Choose another photo” or crop one face by hand.';
+  } else {
+    facesPhotoHint.textContent = 'Tap a face to give it to the highlighted role — or use the menus.';
+  }
+}
+
+function setActiveRole(role) {
+  const st = groupPhotoState;
+  if (!st || role < 0 || role >= st.assignments.length) return;
+  if (st.activeRole === role) return;
+  st.activeRole = role;
+  updateFacesUI();
+  drawFacesCanvas();
+}
+
+function assignFace(role, faceIndex, advance) {
+  const st = groupPhotoState;
+  if (!st) return;
+  const count = st.assignments.length;
+  if (role < 0 || role >= count) return;
+  st.assignments[role] = faceIndex;
+  if (advance) st.activeRole = (role + 1) % count;
+  updateFacesUI();
+  drawFacesCanvas();
+}
+
+function showFacesDialog() {
+  if (typeof facesDialog.showModal === 'function') {
+    if (!facesDialog.open) facesDialog.showModal();
+  } else {
+    facesDialog.setAttribute('open', '');
+  }
+}
+
+function closeFacesDialog() {
+  groupPhotoToken++;
+  groupPhotoState = null;
+  if (facesDialog.open) facesDialog.close();
+  else facesDialog.removeAttribute('open');
+}
+
+async function handleGroupFile(file) {
+  if (!file) return;
+  if (file.type && !file.type.startsWith('image/')) {
+    toast('Pick a JPG, PNG or WebP photo.', true);
+    return;
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    toast('That photo is over 16 MB. Try a smaller one.', true);
+    return;
+  }
+  const token = ++groupPhotoToken;
+  let decoded;
+  try {
+    decoded = await decodeImageFile(file);
+  } catch (err) {
+    console.error(err);
+    toast("Couldn't open that photo. Try a JPG or PNG.", true);
+    return;
+  }
+  if (token !== groupPhotoToken) return;
+  const { img, dataUrl } = decoded;
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) {
+    toast('That image looks empty. Try another photo.', true);
+    return;
+  }
+  const scale = Math.min(1, FACES_CANVAS_MAX / Math.max(iw, ih));
+  const canvasW = Math.max(1, Math.round(iw * scale));
+  const canvasH = Math.max(1, Math.round(ih * scale));
+  const rolesCount = currentTemplate().castCount;
+  groupPhotoState = {
+    img, dataUrl, iw, ih, canvasW, canvasH,
+    faces: [], crops: [],
+    assignments: Array(rolesCount).fill(null),
+    activeRole: 0,
+    loading: true, error: false,
+  };
+  facesCanvas.width = canvasW;
+  facesCanvas.height = canvasH;
+  facesLoading.hidden = false;
+  facesLoadingText.textContent = 'Finding faces… first run loads a small model';
+  facesLead.classList.remove('is-error');
+  facesLead.textContent = 'Looking for faces… the first run loads the face-finder model (about 4 MB).';
+  facesApply.disabled = true;
+  renderFacesRoles();
+  drawFacesCanvas();
+  showFacesDialog();
+
+  try {
+    const faces = await detectFaces(img);
+    if (token !== groupPhotoToken || !groupPhotoState) return;
+    const st = groupPhotoState;
+    st.loading = false;
+    st.faces = faces;
+    st.crops = faces.map((f) => makeFaceCrop(img, f, 512, 0.9));
+    const autoCount = Math.min(faces.length, rolesCount);
+    for (let i = 0; i < autoCount; i++) st.assignments[i] = i;
+    const firstEmpty = st.assignments.findIndex((a) => a === null);
+    st.activeRole = firstEmpty >= 0 ? firstEmpty : 0;
+    facesLoading.hidden = true;
+    if (faces.length === 0) {
+      facesLead.textContent = 'No faces found in that photo. Try a clearer group shot — or crop one face by hand.';
+    } else if (faces.length > rolesCount) {
+      facesLead.textContent = `Found ${faces.length} faces. Pick ${rolesCount} for this carol — tap a face or use the menus to swap who goes where.`;
+    } else {
+      facesLead.textContent = `Found ${faces.length} ${faces.length === 1 ? 'face' : 'faces'} and auto-zoomed ${faces.length === 1 ? 'it' : 'them'} to fit. Tap a face or use the menus to swap who goes where.`;
+    }
+    renderFacesRoles();
+    drawFacesCanvas();
+  } catch (err) {
+    console.warn('Face detection unavailable', err);
+    if (token !== groupPhotoToken || !groupPhotoState) return;
+    const st = groupPhotoState;
+    st.loading = false;
+    st.error = true;
+    facesLoading.hidden = true;
+    facesLead.classList.add('is-error');
+    facesLead.textContent = "Automatic face finding couldn't start here. You can still crop a face from this photo by hand.";
+    renderFacesRoles();
+    drawFacesCanvas();
+  }
+}
+
+function applyGroupFaces() {
+  const st = groupPhotoState;
+  if (!st || st.loading) return;
+  const updates = [];
+  st.assignments.forEach((faceIdx, role) => {
+    if (faceIdx != null && st.crops[faceIdx]) updates.push([role, st.crops[faceIdx]]);
+  });
+  if (!updates.length) return;
+  closeFacesDialog();
+  setCastPhotos(
+    updates,
+    updates.length === 1 ? 'Face swapped in from the group photo ✨' : `${updates.length} faces swapped in from the group photo ✨`,
+  );
+}
+
+function manualGroupCrop() {
+  const st = groupPhotoState;
+  if (!st) return;
+  const img = st.img;
+  const role = st.activeRole || 0;
+  closeFacesDialog();
+  openCropDialog(img, role);
+}
+
+function bindFacesDialog() {
+  facesCancel.addEventListener('click', closeFacesDialog);
+  facesApply.addEventListener('click', applyGroupFaces);
+  facesManual.addEventListener('click', manualGroupCrop);
+  facesRepick.addEventListener('click', () => {
+    groupFileInput.value = '';
+    groupFileInput.click();
+  });
+  facesDialog.addEventListener('close', () => {
+    groupPhotoToken++;
+    groupPhotoState = null;
+  });
+  facesCanvas.addEventListener('click', (e) => {
+    const st = groupPhotoState;
+    if (!st || st.loading || !st.faces.length) return;
+    const rect = facesCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = (e.clientX - rect.left) * (st.canvasW / rect.width);
+    const y = (e.clientY - rect.top) * (st.canvasH / rect.height);
+    const sx = st.canvasW / st.iw;
+    const sy = st.canvasH / st.ih;
+    let hit = -1;
+    let bestArea = Infinity;
+    st.faces.forEach((f, i) => {
+      const bx = f.x * sx;
+      const by = f.y * sy;
+      const bw = f.w * sx;
+      const bh = f.h * sy;
+      const pad = 6;
+      if (x >= bx - pad && x <= bx + bw + pad && y >= by - pad && y <= by + bh + pad) {
+        if (bw * bh < bestArea) {
+          bestArea = bw * bh;
+          hit = i;
+        }
+      }
+    });
+    if (hit >= 0) assignFace(st.activeRole, hit, true);
+  });
 }
 
 // ───────────────────────────── Cast photos: selfie camera ─────────────────────────────
@@ -1766,6 +2149,7 @@ function useDemoCast() {
 
 function resetStudio() {
   cancelCrop();
+  closeFacesDialog();
   closeCamera();
   closeExportDialog();
   if (lastExport && lastExport.url) URL.revokeObjectURL(lastExport.url);
@@ -1849,6 +2233,7 @@ function bindEvents() {
     if (closer) {
       const id = closer.getAttribute('data-close-dialog');
       if (id === 'crop-dialog') cancelCrop();
+      else if (id === 'faces-dialog') closeFacesDialog();
       else if (id === 'camera-dialog') closeCamera();
       else if (id === 'export-dialog') closeExportDialog();
     }
@@ -1897,6 +2282,15 @@ function bindEvents() {
     const file = faceFileInput.files && faceFileInput.files[0];
     faceFileInput.value = '';
     if (file) handleFaceFile(file, fileTargetIndex);
+  });
+  btnGroupPhoto.addEventListener('click', () => {
+    groupFileInput.value = '';
+    groupFileInput.click();
+  });
+  groupFileInput.addEventListener('change', () => {
+    const file = groupFileInput.files && groupFileInput.files[0];
+    groupFileInput.value = '';
+    if (file) handleGroupFile(file);
   });
 
   // Audio upload.
@@ -1972,6 +2366,9 @@ function bindEvents() {
   });
 
   // Dialog backdrops.
+  facesDialog.addEventListener('click', (e) => {
+    if (e.target === facesDialog) closeFacesDialog();
+  });
   cropDialog.addEventListener('click', (e) => {
     if (e.target === cropDialog) cancelCrop();
   });
@@ -2002,6 +2399,7 @@ async function init() {
 
   bindEvents();
   bindCropDialog();
+  bindFacesDialog();
   bindCameraDialog();
   bindExportDialog();
 
