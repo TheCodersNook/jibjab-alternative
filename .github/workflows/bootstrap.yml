@@ -29,7 +29,11 @@ jobs:
       - name: Download source bundle
         run: |
           set -euo pipefail
-          curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors "https://tmpfiles.org/dl/wPAPhlaoi6tz/jibjab-alternative-bundle.zip" -o "$RUNNER_TEMP/bundle.zip"
+          PAGE="$(curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors "https://tmpfiles.org/wPAPhlaoi6tz/jibjab-alternative-bundle.zip")"
+          LINK="$(printf '%s' "$PAGE" | grep -oE 'href="https://tmpfiles\.org/dl/[^"]+"' | head -1 | cut -d'"' -f2)"
+          echo "Resolved download link: $LINK"
+          test -n "$LINK"
+          curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors "$LINK" -o "$RUNNER_TEMP/bundle.zip"
           unzip -q "$RUNNER_TEMP/bundle.zip" -d "$RUNNER_TEMP/bundle"
           test -f "$RUNNER_TEMP/bundle/source/index.html"
           test -f "$RUNNER_TEMP/bundle/source/package.json"
