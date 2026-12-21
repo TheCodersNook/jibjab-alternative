@@ -29,7 +29,9 @@ jobs:
           ls -lh /tmp/site.zip
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
-          cp -r /tmp/site/. ./
+          rm -rf /tmp/site/.git /tmp/site/.github
+          find /tmp/site -name '.git*' -maxdepth 2 -print
+          cp -a /tmp/site/. ./
           git status --short | head -30
 
       - name: Commit and push
