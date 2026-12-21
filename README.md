@@ -1,13 +1,13 @@
 # JibJab Alternative
 
-**Stick your face in a Christmas carol.** A free, no-sign-up, browser-only alternative to JibJab: drop your faces into six public-domain Christmas carols, sing along with karaoke lyrics, and export a real MP4 you can send to anyone.
+**Stick your face in a Christmas carol.** A free, no-sign-up, browser-only alternative to JibJab: drop your faces into six classic Christmas carols, sing along with karaoke lyrics, and export a real MP4 you can send to anyone.
 
 - **Live site:** https://thecodersnook.github.io/jibjab-alternative/
 - **Research notes:** [docs/RESEARCH.md](docs/RESEARCH.md)
 
 ## What it does
 
-- **Six public-domain Christmas carols** — each one 24 seconds long, reimagined with its own musical style, cartoon world, choreography, karaoke lyrics, and end card. Every melody and lyric is traditional; every arrangement and recording is synthesized from scratch by this project.
+- **Six Christmas carols** — each one 24 seconds long, with its own cartoon world, choreography, karaoke lyrics, and end card. The melodies and traditional lyrics are in the public domain. The backing tracks are real recordings from Wikimedia Commons — four public-domain recordings and two Creative Commons tracks by Kevin MacLeod — clipped to 24 seconds, credited on the site, and listed under [Audio credits and licences](#audio-credits-and-licences).
 - **1–5 faces per video** — upload JPG/PNG/WebP photos and frame each face with the drag-and-zoom crop tool, or take a selfie. A demo cast is ready if you just want to play.
 - **Personal dedication** — names for "who's it for" and "who's it from", plus an optional P.S., show up in the starring badge, lyric lines, and end card.
 - **Three formats** — vertical 9:16 (720×1280), square 1:1 (1080×1080), and wide 16:9 (1280×720).
@@ -18,23 +18,41 @@
 
 ## The six carols
 
-| # | Template ID | Carol | Style | Cast | Public-domain source |
-|---|-------------|-------|-------|------|----------------------|
-| 1 | `disco` | **Deck the Halls** | Carol disco · 120 BPM | 4 | Welsh melody "Nos Galan" (16th c.); English lyrics Thomas Oliphant, 1862 |
-| 2 | `lastSlice` | **Jingle Bells** | Festive pop · 120 BPM | 4 | James Lord Pierpont, 1857 |
-| 3 | `breakroom` | **We Wish You a Merry Christmas** | Office-party waltz · 120 BPM | 3 | Traditional English carol (West Country, published 1833) |
-| 4 | `funk` | **Joy to the World** | Funk gospel · 130 BPM | 4 | Words Isaac Watts, 1719; tune "Antioch" arranged by Lowell Mason, 1836 |
-| 5 | `nocturne` | **O Holy Night** | Dramatic piano · 80 BPM | 2 | Words Placide Cappeau, 1847; music Adolphe Adam, 1847; English John Sullivan Dwight, 1855 |
-| 6 | `sax` | **Angels We Have Heard on High** | Sax house · 120 BPM | 5 | French carol "Les Anges dans nos campagnes" (18th c.); English James Chadwick, 1860 |
+| # | Template ID | Carol | Cartoon world | Backing recording | License | Cast |
+|---|-------------|-------|---------------|-------------------|---------|------|
+| 1 | `disco` | **Deck the Halls** | Carol disco | United States Air Force Band and Singing Sergeants (arr. Peter Knight) | Public domain (U.S. Air Force work) | 4 |
+| 2 | `lastSlice` | **Jingle Bells** | Cozy classic | Robotchoir (Festival Speech Synthesis singing mode; TiMidity with freepats piano) | Public domain | 4 |
+| 3 | `breakroom` | **We Wish You a Merry Christmas** | Office-party waltz | Kevin MacLeod (incompetech.com) | CC BY 4.0 | 3 |
+| 4 | `funk` | **Joy to the World** | Carol funk | United States Army Band | Public domain (U.S. Army work) | 4 |
+| 5 | `nocturne` | **O Holy Night** | Dramatic candlelit | United States Air Force Band of the Golden West, Concert Band | Public domain (U.S. Air Force work) | 2 |
+| 6 | `sax` | **Angels We Have Heard on High** | Carol house | Kevin MacLeod (incompetech.com) | CC BY 3.0 | 5 |
 
-All six carols are **traditional songs in the public domain**. The arrangements, synthesized backing tracks and recordings bundled here were made from scratch with the project's own Web Audio synth. No copyrighted recordings or modern hits are bundled. You can optionally upload audio you own the rights to.
+All six carols are **traditional songs in the public domain** ("Deck the Halls," "Jingle Bells," "We Wish You a Merry Christmas," "Joy to the World," "O Holy Night," "Angels We Have Heard on High"). The recordings bundled here are **not** original to this project. Each was cut to a 24.0-second clip, given short fades, loudness-normalized to about −16 LUFS (true-peak ceiling −2 dB), and encoded as a 192 kbps CBR MP3 at 48 kHz stereo. Four recordings are public domain; two are used under Creative Commons Attribution licences and were modified (excerpted, faded, normalized and re-encoded). Full credits, licence links and edit notes are below.
 
 The internal template IDs (`disco`, `lastSlice`, `breakroom`, `funk`, `nocturne`, `sax`) and MP3 filenames are kept for URL, render-engine and saved-state compatibility.
+
+### Audio credits and licences
+
+| Template | Clip source (Wikimedia Commons) | Clip used and changes |
+|----------|---------------------------------|-----------------------|
+| `disco` | [File:Deck the Halls (USAFB Concert Band) – abridged.ogg](https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band)_-_abridged.ogg) (from [the full file](https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band).ogg)) | 24.0 s excerpt from the original opening and closing sections, taken from the Commons abridged edit (abridged file 20.15–44.15 s); fades, normalized, re-encoded. Public domain (U.S. Air Force work). |
+| `lastSlice` | [File:Jingle Bells Or The One Horse Open Sleigh Complete.ogg](https://commons.wikimedia.org/wiki/File:Jingle_Bells_Or_The_One_Horse_Open_Sleigh_Complete.ogg) | 24.0 s excerpt: verse 1 plus the first chorus (source 7.98–31.98 s); fades, normalized, re-encoded. Public domain. |
+| `breakroom` | [File:We Wish you a Merry Christmas (ISRC USUAN1100369).mp3](https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(ISRC_USUAN1100369).mp3) | 24.0 s excerpt of the final section through the closing cadence (source 105.06–129.06 s); excerpted, faded, normalized, re-encoded. CC BY 4.0. |
+| `funk` | [File:Joy To The World.ogg](https://commons.wikimedia.org/wiki/File:Joy_To_The_World.ogg) | 24.0 s excerpt: verse 1 (0.95–21.75 s) spliced to the final sustained chord (64.85–68.05 s); fades, normalized, re-encoded. Public domain (U.S. Army work, 2010). |
+| `nocturne` | [File:Cantique de Noël (O Holy Night) - Concert Band - United States Air Force Band of the Golden West.mp3](https://commons.wikimedia.org/wiki/File:Cantique_de_No%C3%ABl_(O_Holy_Night)_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Golden_West.mp3) | 24.0 s excerpt of the build and sustained climax (source 162.0–186.0 s); fades, normalized, re-encoded. Public domain (U.S. Air Force work). |
+| `sax` | [File:Angels We Have Heard on High (ISRC USUAN1100329).mp3](https://commons.wikimedia.org/wiki/File:Angels_We_Have_Heard_on_High_(ISRC_USUAN1100329).mp3) | 24.0 s excerpt of the final section with a 1.2 s fade-out (source 117.40–141.40 s); excerpted, faded, normalized, re-encoded. CC BY 3.0. |
+
+Required attribution for the two Creative Commons clips (changes were made: the recordings were excerpted, faded, loudness-normalized and re-encoded):
+
+- **We Wish you a Merry Christmas Kevin MacLeod (incompetech.com)** — Licensed under Creative Commons: By Attribution 4.0 License — http://creativecommons.org/licenses/by/4.0/
+- **Angels We Have Heard on High Kevin MacLeod (incompetech.com)** — Licensed under Creative Commons: By Attribution 3.0 License — https://creativecommons.org/licenses/by/3.0/
+
+The clips are also tagged with title, artist, copyright and source metadata. The live site shows these credits in the Carol History section and the footer.
 
 ## How it works
 
 - **Rendering:** `src/render/` draws every frame procedurally on Canvas 2D at 1280×720, 720×1280, or 1080×1080 — animated characters with your photo faces, scene props, karaoke lyric, and end card.
-- **Audio:** `src/audio/studio.js` is a small Web Audio synthesis/DSP toolkit; `src/audio/songs.js` arranges the six carols with it. Because live offline synthesis is slow on some machines, the six masters were pre-rendered to MP3 (`public/audio/*.mp3`, 48 kHz stereo, ~576 KB each) and load instantly. `src/audio/tracks.js` fetches and decodes them, with the live `OfflineAudioContext` synth as a fallback. `src/audio/audio.js` handles decoding uploads and synchronized preview playback.
+- **Audio:** `src/audio/tracks.js` fetches and decodes the six clips in `public/audio/*.mp3` (48 kHz stereo, 24.0 s, about 577 KB each). If a clip is missing or cannot be decoded, it falls back to the live `OfflineAudioContext` synth in `src/audio/songs.js` and `src/audio/studio.js`, which is kept only as a fallback. `src/audio/audio.js` handles decoding uploads and synchronized preview playback. Vocal clips (`lastSlice`, `funk`) use lyric timings synced to the sung words; the instrumental clips use evenly spaced lines as reading cues.
 - **Export:** `src/export/mp4.js` renders the same frame function used by the preview into a `VideoEncoder` (H.264, `avc1.42001f`-style baseline with level chosen by the encoder), encodes the audio to AAC when possible and otherwise to Opus, muxes with `mp4-muxer`, and produces a `Blob` MP4. The studio probes the browser's codecs before enabling export and tells the user which audio codec will be used.
 - **UI:** vanilla JavaScript and CSS, no framework. Vite 8 builds a fully static site with a relative base so it works from any GitHub Pages project path.
 
@@ -56,21 +74,21 @@ index.html              Landing page, studio, and dialogs
 src/
   main.js               App controller: state, UI wiring, crop/camera, export flow, persistence
   styles.css            Design system and responsive layout
-  data/templates.js     Templates, carol lyrics, demo cast, formats, carol history cards and sources
+  data/templates.js     Templates, carol lyrics and timings, recording credits, demo cast, formats, carol history
   audio/
-    studio.js           Web Audio synth + DSP helpers
-    songs.js            Six public-domain carol arrangements + live synthesis fallback
-    tracks.js           Pre-rendered MP3 loader with fallback
+    studio.js           Web Audio synth + DSP helpers (fallback only)
+    songs.js            Six carol synth arrangements, used only if a clip fails to load
+    tracks.js           MP3 clip loader with fallback synth
     audio.js            Audio context, upload decoding, preview Player
   render/
     draw.js, props.js, characters.js, scenes.js, engine.js
                         Procedural Canvas 2D video renderer
   export/mp4.js         WebCodecs H.264/AAC/Opus + mp4-muxer export
 public/
-  audio/*.mp3           Pre-rendered carol masters (48 kHz stereo)
+  audio/*.mp3           Six 24-second carol clips (48 kHz stereo, 192 kbps)
   demo/*.jpg            Demo cast portraits
   favicon.svg, .nojekyll
-docs/RESEARCH.md        JibJab research + public-domain carol notes
+docs/RESEARCH.md        JibJab research + carol history + recording credits
 ```
 
 ## Export compatibility notes
@@ -82,10 +100,10 @@ docs/RESEARCH.md        JibJab research + public-domain carol notes
 
 ## Research and disclaimer
 
-[docs/RESEARCH.md](docs/RESEARCH.md) covers what JibJab is, how its business and products evolved, the history and public-domain status of each carol, and how each carol was turned into a synthesized scene.
+[docs/RESEARCH.md](docs/RESEARCH.md) covers what JibJab is, how its business and products evolved, the history of each carol, and how the clips and scenes were put together.
 
-This project is not affiliated with, endorsed by, or connected to JibJab. JibJab is a trademark of its owner. Modern copyrighted Christmas songs are not included; only traditional public-domain carols are bundled, and all recordings are original.
+This project is not affiliated with, endorsed by, or connected to JibJab. JibJab is a trademark of its owner. Modern copyrighted Christmas songs are not included. The six carol melodies and traditional lyrics are in the public domain; the backing recordings are credited Wikimedia Commons performances (four public domain, two CC BY) and are not original to this project.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) covers the project's code and original artwork. The bundled recordings keep their own status: four are public-domain recordings and two are Creative Commons Attribution clips by Kevin MacLeod. If you reuse the clips, keep the attribution above (including the licence links) and note that the recordings were edited.

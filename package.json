@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Stick your faces into six public-domain Christmas carols, then export and share MP4 in your browser.",
+  "description": "Stick your faces into six classic Christmas carols, then export and share MP4 in your browser.",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build",

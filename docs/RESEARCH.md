@@ -30,35 +30,53 @@ JibJab is an American digital entertainment and personalized-greetings company, 
 
 - **Cost and friction.** JibJab's modern catalog is built around paid plans, credits or subscriptions. This project is free, needs no account, and has no export paywall.
 - **Speed and ownership.** Everything here runs locally in the browser: photos never leave the device, crop/drag/zoom is instant, and the MP4 is rendered on the user's own machine with no render queue.
-- **Copyright-clean Christmas carols.** Modern Christmas hits are still under copyright. The six carols here are centuries-old songs in the public domain, and every backing track is synthesized from scratch with original arrangements. Users who own the rights to a different track can upload 8–30 seconds of their own audio instead.
+- **Copyright-clean Christmas carols.** Modern Christmas hits are still under copyright. The six carols here are centuries-old songs whose melodies and lyrics are in the public domain. The backing tracks are credited Wikimedia Commons recordings: four public-domain recordings and two Creative Commons Attribution tracks by Kevin MacLeod, each clipped to 24 seconds. Users who own the rights to a different track can upload 8–30 seconds of their own audio instead.
 - **Built for the group chat.** Vertical, square and wide exports; karaoke lyrics; a personal dedication and P.S.; one-click caption copy and share links.
 
 ## 2. The six public-domain Christmas carols
 
-Every song bundled in the app is a traditional carol whose melody and lyrics are in the public domain. Each was arranged and recorded from scratch in code; no commercial recordings or modern copyrighted songs are used.
+Every song bundled in the app is a traditional carol whose melody and lyrics are in the public domain. The bundled audio clips are real recordings from Wikimedia Commons, not in-house studio recordings. Licences were checked on Wikimedia Commons on December 21, 2026.
 
-| Template | Carol | Style in the app | History and public-domain status |
-|----------|-------|------------------|----------------------------------|
-| `disco` | **Deck the Halls** | Carol disco · 120 BPM · C major · 4 cast | The melody is the 16th-century Welsh tune "Nos Galan." Thomas Oliphant wrote the English lyrics in 1862. |
-| `lastSlice` | **Jingle Bells** | Festive pop · 120 BPM · C major · 4 cast | James Lord Pierpont wrote the song in 1857 for Thanksgiving in Medford, Massachusetts. It is a Christmas standard despite never mentioning Christmas. |
-| `breakroom` | **We Wish You a Merry Christmas** | Office-party waltz (3/4) · 120 BPM · C major · 3 cast | Traditional English carol from the West Country, linked to the 16th–19th centuries and first published in 1833. The "figgy pudding" custom it references is older still. |
-| `funk` | **Joy to the World** | Funk gospel · 130 BPM · D major · 4 cast | Isaac Watts published the words in 1719; Lowell Mason arranged the tune "Antioch" in 1836, with a nod to Handel's Messiah. |
-| `nocturne` | **O Holy Night** | Dramatic piano · 80 BPM · C major · 2 cast | French poet Placide Cappeau wrote "Minuit, chrétiens" in 1847; Adolphe Adam composed the music the same year. John Sullivan Dwight's English version followed in 1855. |
-| `sax` | **Angels We Have Heard on High** | Sax house · 120 BPM · F major · 5 cast | The tune comes from the 18th-century French carol "Les Anges dans nos campagnes." James Chadwick published an English version in 1860. |
+| Template | Carol | Cartoon world | History and public-domain status |
+|----------|-------|---------------|----------------------------------|
+| `disco` | **Deck the Halls** | Carol disco | The melody is the 16th-century Welsh tune "Nos Galan." Thomas Oliphant wrote the English lyrics in 1862. |
+| `lastSlice` | **Jingle Bells** | Cozy classic | James Lord Pierpont wrote the song in 1857 for Thanksgiving in Medford, Massachusetts. It is a Christmas standard despite never mentioning Christmas. |
+| `breakroom` | **We Wish You a Merry Christmas** | Office-party waltz | Traditional English carol from the West Country, linked to the 16th–19th centuries and first published in 1833. The "figgy pudding" custom it references is older still. |
+| `funk` | **Joy to the World** | Carol funk | Isaac Watts published the words in 1719; Lowell Mason arranged the tune "Antioch" in 1836, with a nod to Handel's Messiah. |
+| `nocturne` | **O Holy Night** | Dramatic candlelit | French poet Placide Cappeau wrote "Minuit, chrétiens" in 1847; Adolphe Adam composed the music the same year. John Sullivan Dwight's English version followed in 1855. |
+| `sax` | **Angels We Have Heard on High** | Carol house | The tune comes from the 18th-century French carol "Les Anges dans nos campagnes." James Chadwick published an English version in 1860. |
+
+### Recording credits and licences
+
+| Template | Recording | Source (Wikimedia Commons) | Licence | Clip used and changes |
+|----------|-----------|---------------------------|---------|-----------------------|
+| `disco` | Deck the Halls — United States Air Force Band and Singing Sergeants (arr. Peter Knight) | [File:Deck the Halls (USAFB Concert Band) – abridged.ogg](https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band)_-_abridged.ogg) (from [the full file](https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band).ogg)) | Public domain (U.S. Air Force work) | 24.0 s from the Commons abridged edit (abridged file 20.15–44.15 s): original opening section plus the closing cadence; fades, loudness-normalized, re-encoded. |
+| `lastSlice` | Jingle Bells — Robotchoir (Festival Speech Synthesis singing mode; TiMidity with freepats piano) | [File:Jingle Bells Or The One Horse Open Sleigh Complete.ogg](https://commons.wikimedia.org/wiki/File:Jingle_Bells_Or_The_One_Horse_Open_Sleigh_Complete.ogg) | Public domain | 24.0 s: verse 1 plus the first chorus (source 7.98–31.98 s); fades, loudness-normalized, re-encoded. |
+| `breakroom` | We Wish you a Merry Christmas — Kevin MacLeod (incompetech.com) | [File:We Wish you a Merry Christmas (ISRC USUAN1100369).mp3](https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(ISRC_USUAN1100369).mp3) | CC BY 4.0 | 24.0 s: final section through the closing cadence (source 105.06–129.06 s); excerpted, faded, normalized, re-encoded. |
+| `funk` | Joy to the World — United States Army Band | [File:Joy To The World.ogg](https://commons.wikimedia.org/wiki/File:Joy_To_The_World.ogg) | Public domain (U.S. Army work, 2010) | 24.0 s: verse 1 (0.95–21.75 s) spliced to the final sustained chord (64.85–68.05 s); fades, normalized, re-encoded. |
+| `nocturne` | O Holy Night — United States Air Force Band of the Golden West, Concert Band | [File:Cantique de Noël (O Holy Night) - Concert Band - United States Air Force Band of the Golden West.mp3](https://commons.wikimedia.org/wiki/File:Cantique_de_No%C3%ABl_(O_Holy_Night)_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Golden_West.mp3) | Public domain (U.S. Air Force work) | 24.0 s: build and sustained climax (source 162.0–186.0 s); fades, normalized, re-encoded. |
+| `sax` | Angels We Have Heard on High — Kevin MacLeod (incompetech.com) | [File:Angels We Have Heard on High (ISRC USUAN1100329).mp3](https://commons.wikimedia.org/wiki/File:Angels_We_Have_Heard_on_High_(ISRC_USUAN1100329).mp3) | CC BY 3.0 | 24.0 s: final section with a 1.2 s fade-out (source 117.40–141.40 s); excerpted, faded, normalized, re-encoded. |
+
+Required attribution for the Creative Commons clips (changes were made):
+
+- We Wish you a Merry Christmas Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 License — http://creativecommons.org/licenses/by/4.0/
+- Angels We Have Heard on High Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 3.0 License — https://creativecommons.org/licenses/by/3.0/
 
 ### What "public domain" means here
 
 - The **melodies and traditional lyrics** of these six carols are old enough to be free of copyright restrictions. The app uses only that traditional material.
-- **Every arrangement, synthesized performance, MP3 master and cartoon scene** was created for this project from scratch. The recordings themselves are original works owned by this project and released under the MIT license.
+- **The recordings are not original to this project.** Four are public-domain recordings (U.S. military band performances and Robotchoir's community recording); two are by Kevin MacLeod and used under Creative Commons Attribution licences. Each was modified for this project: excerpted or spliced to 24.0 seconds, faded, loudness-normalized and re-encoded as a 192 kbps CBR MP3 at 48 kHz stereo.
+- **The cartoon scenes and renderer** are original to this project. The internal fallback synth (`src/audio/songs.js`, `src/audio/studio.js`) is also original and runs only if a bundled clip fails to load.
 - **Modern Christmas songs are excluded.** Hits such as "All I Want for Christmas Is You," "Last Christmas," "Jingle Bell Rock," "Rockin' Around the Christmas Tree" and "Feliz Navidad" are still protected by copyright. A personal-use claim does not make it safe to publish them in a public repository, so they are not bundled.
 - If a user has the rights to another recording, the studio lets them upload it (audio files are trimmed to 8–30 seconds) and overlays the same video.
 
-## 3. From carol to song
+## 3. From carol to 24-second clip
 
-1. **Compose** in code: each arrangement in `src/audio/songs.js` defines tempo, key, chord progression, carol melody and instrument patterns (intro, verses, refrain, button). `src/audio/studio.js` provides synths for drums, bass, pads, plucks, bells, piano, organ, sax, vocal chops and risers, plus reverb and limiting.
-2. **Render offline:** an `OfflineAudioContext` renders the exact 24-second stereo mix at 48 kHz.
-3. **Bake to MP3:** because live offline rendering took 15+ seconds and blocked the first play, the six masters were pre-rendered once through that same synth and encoded to MP3 (`public/audio/*.mp3`, 192 kbps stereo, 48 kHz, about 576 KB each). The site loads them instantly; the live synth stays in the codebase as a fallback if a file fails.
-4. **Sync:** the player and the renderer share one clock; lyrics start at fixed points (`src/data/templates.js`) and glow karaoke-style as the song progresses. Uploaded audio rescales those lyric timings to its own duration.
+1. **Choose a clean 24-second musical window** in each source recording. Vocal tracks (`lastSlice`, `funk`) were transcribed to find verse and chorus boundaries; instrumental tracks were mapped by beat grid, energy and structure.
+2. **Cut or splice:** `disco` uses a 24 s window of the Commons abridged edit (which joins the opening section to the closing cadence); `lastSlice` is verse 1 plus the first chorus; `breakroom` is the final 24 s through the cadence; `funk` joins verse 1 to the final sustained tonic chord with a short fade through the natural gap; `nocturne` is the build into the sustained climax; `sax` is the final section with a 1.2 s fade-out. Short cosine fades avoid clicks at the cut points.
+3. **Normalize and encode:** each clip is resampled to 48 kHz stereo, loudness-normalized to about −16 LUFS with a −2 dB true-peak ceiling using a two-pass `loudnorm` (linear mode), and encoded with `libmp3lame` at 192 kbps CBR with ID3 title, artist, copyright and source metadata. Every clip decodes to 24.0 s (48 kHz stereo), matching the app's fixed video length.
+4. **Sync:** the player and the renderer share one clock; lyrics are stored as fractions of the 24-second video (`src/data/templates.js`). `lastSlice` has 10 lines timed to the sung verse and chorus; `funk` has 6 lines timed to verse 1, ending before the final chord. The four instrumental clips show 6 evenly spaced lines as sing-along cues. Uploaded audio rescales the lyric timings to its own duration.
+5. **Fallback:** `src/audio/tracks.js` decodes `public/audio/<id>.mp3` and fits it to an exact 24 s buffer. If a file is missing or cannot be decoded, `src/audio/songs.js` renders the original 24 s Web Audio synth arrangement instead.
 
 ## 4. Product decisions
 
@@ -67,14 +85,16 @@ Every song bundled in the app is a traditional carol whose melody and lyrics are
 | Price | Paid plans/credits or subscriptions | Free, no account, no export paywall |
 | Where it runs | Hosted service with server-side/cloud rendering | Static site; all rendering and MP4 encoding in the browser |
 | Photos | Uploaded to the service | Stay on-device in memory/localStorage |
-| Music | Licensed catalog and originals | Six public-domain carol arrangements synthesized in-house + optional user-owned audio upload |
+| Music | Licensed catalog and originals | Six credited 24-second Wikimedia Commons carol clips (four public domain, two CC BY) + optional user-owned audio upload |
 | Formats | Web eCard/video sharing | MP4 download for 9:16, 1:1 and 16:9; share sheet, caption and messaging links |
-| Personalization | Names/photos in templated scenes | Names in badge, lyric line, end card and P.S., plus lyric-timed lines |
+| Personalization | Names/photos in templated scenes | Names in badge, lyric lines, end card and P.S., plus lyric-timed lines |
 | Watermark | Varies by plan | No center watermark; small badge only |
 
 ## 5. Limitations and honesty
 
-- The bundled catalog is intentionally small: six 24-second carol arrangements. Modern copyrighted Christmas hits are not included.
+- The bundled catalog is intentionally small: six 24-second carol clips. Modern copyrighted Christmas hits are not included. Two clips (Jingle Bells and verse 1 of Joy to the World) are vocal; the other four are instrumental and use on-screen lyrics as reading cues, not as a transcription of a singer.
+- Clip edits are audible in principle — Deck the Halls and Joy to the World contain musical jumps (the original Commons abridged edit and a verse-to-final-chord splice, respectively), and several clips end on a short fade rather than the work's natural ending.
+- Two recordings (We Wish You a Merry Christmas and Angels We Have Heard on High) are by Kevin MacLeod under CC BY 4.0 and CC BY 3.0. They require attribution, and the clips were modified; the site's Carol History section and footer carry the required credit text, licence links and a note that changes were made.
 - MP4 export depends on browser WebCodecs support. H.264 + AAC is the most compatible pair. In browsers where AAC encoding fails at runtime, the app falls back to Opus-in-MP4 and says so; that plays in major browsers and players but some older editors prefer AAC.
 - Text, Email and WhatsApp links carry the caption only. The video has to be downloaded and attached (or shared with the native share sheet on phones that support file sharing).
 - Camera capture needs permission and a camera; when unavailable, the app explains the problem and points users to photo upload.
@@ -103,3 +123,13 @@ Accessed December 20–21, 2026.
 - Wikipedia, "O Holy Night" — https://en.wikipedia.org/wiki/O_Holy_Night
 - Wikipedia, "Angels We Have Heard on High" — https://en.wikipedia.org/wiki/Angels_We_Have_Heard_on_High
 - Wikipedia, "Public domain" — https://en.wikipedia.org/wiki/Public_domain
+
+**Recordings (Wikimedia Commons) and licences**
+
+- File:Deck the Halls (USAFB Concert Band).ogg — https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band).ogg (public domain; abridged edit at https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band)_-_abridged.ogg)
+- File:Jingle Bells Or The One Horse Open Sleigh Complete.ogg — https://commons.wikimedia.org/wiki/File:Jingle_Bells_Or_The_One_Horse_Open_Sleigh_Complete.ogg (public domain)
+- File:We Wish you a Merry Christmas (ISRC USUAN1100369).mp3 — https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(ISRC_USUAN1100369).mp3 (CC BY 4.0; https://creativecommons.org/licenses/by/4.0/)
+- File:Joy To The World.ogg — https://commons.wikimedia.org/wiki/File:Joy_To_The_World.ogg (public domain, U.S. Army Band, 2010)
+- File:Cantique de Noël (O Holy Night) - Concert Band - United States Air Force Band of the Golden West.mp3 — https://commons.wikimedia.org/wiki/File:Cantique_de_No%C3%ABl_(O_Holy_Night)_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Golden_West.mp3 (public domain)
+- File:Angels We Have Heard on High (ISRC USUAN1100329).mp3 — https://commons.wikimedia.org/wiki/File:Angels_We_Have_Heard_on_High_(ISRC_USUAN1100329).mp3 (CC BY 3.0; https://creativecommons.org/licenses/by/3.0/)
+- Kevin MacLeod / incompetech — https://incompetech.com/

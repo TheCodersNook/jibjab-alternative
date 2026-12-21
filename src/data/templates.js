@@ -1,4 +1,4 @@
-// Templates, public-domain Christmas carols, lyrics, and carol history notes used across the site.
+// Templates, public-domain Christmas carols, lyrics, recording credits, and carol history notes used across the site.
 
 export const VIDEO_DURATION = 24;
 export const DEMO_CAST = [
@@ -12,12 +12,17 @@ export const DEMO_CAST = [
 const LINE_STARTS = [0.035, 0.185, 0.335, 0.485, 0.635, 0.785];
 const LAST_LINE_END = 0.925;
 
-function makeLines(texts) {
-  return texts.map((text, i) => ({
-    at: LINE_STARTS[i],
-    end: i === texts.length - 1 ? LAST_LINE_END : LINE_STARTS[i + 1],
-    text,
-  }));
+// Timings are fractions of the 24-second video. Vocal clips pass explicit per-line
+// [at, end] pairs; the rest get evenly spaced sing-along cues.
+function makeLines(texts, timings = null) {
+  return texts.map((text, i) => {
+    if (timings) return { at: timings[i][0], end: timings[i][1], text };
+    return {
+      at: LINE_STARTS[i],
+      end: i === texts.length - 1 ? LAST_LINE_END : LINE_STARTS[i + 1],
+      text,
+    };
+  });
 }
 
 export const TEMPLATES = [
@@ -28,7 +33,16 @@ export const TEMPLATES = [
     categoryLabel: 'Party',
     badge: '🪩 Carol disco',
     badgeTone: 'pink',
-    songSubtitle: 'Carol disco • 120 BPM',
+    songSubtitle: 'USAF concert band & choir',
+    recording: {
+      short: 'USAF concert band & singers',
+      attribution: 'Deck the Halls — United States Air Force Band and Singing Sergeants (arr. Peter Knight). Public domain (U.S. Air Force work).',
+      license: 'Public domain',
+      licenseUrl: null,
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Deck_the_Halls_(USAFB_Concert_Band)_-_abridged.ogg',
+      sourceNote: 'Wikimedia Commons · abridged edit',
+      editNote: '24-second excerpt from the original opening and closing sections, taken from the Commons abridged edit; fades and loudness normalization.',
+    },
     trendTag: 'Traditional Welsh melody',
     tagline: 'Deck the halls, then hit the dance floor.',
     themeBlurb: 'A spinning mirrorball, four festive faces, and the oldest carol on the guest list.',
@@ -40,7 +54,7 @@ export const TEMPLATES = [
     emoji: '🪩',
     posterAt: 0.56,
     endLine: 'From {from}, with festive love.',
-    shareCaption: '🪩 {to} is decking the halls in “Deck the Halls” — a public-domain carol remix made with JibJab Alternative. Turn it up and pass it on! #DeckTheHalls #JibJabAlternative',
+    shareCaption: '🪩 {to} is decking the halls in “Deck the Halls” — a classic carol made with JibJab Alternative. Turn it up and pass it on! #DeckTheHalls #JibJabAlternative',
     lines: makeLines([
       'Deck the halls with boughs of holly',
       'Fa la la la la, la la la la',
@@ -57,7 +71,16 @@ export const TEMPLATES = [
     categoryLabel: 'Cozy',
     badge: '🔔 Cozy classic',
     badgeTone: 'green',
-    songSubtitle: 'Festive pop • 120 BPM',
+    songSubtitle: 'Singing synth & piano · 120 BPM',
+    recording: {
+      short: 'Robotchoir (singing synth & piano)',
+      attribution: 'Jingle Bells — Robotchoir (Festival Speech Synthesis singing mode; TiMidity with freepats piano). Public domain.',
+      license: 'Public domain',
+      licenseUrl: null,
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jingle_Bells_Or_The_One_Horse_Open_Sleigh_Complete.ogg',
+      sourceNote: 'Wikimedia Commons',
+      editNote: '24-second excerpt: verse 1 and the first chorus; fades and loudness normalization.',
+    },
     trendTag: 'Classic since 1857',
     tagline: 'One-horse open sleigh. Zero chill.',
     themeBlurb: 'Sleigh bells, a glowing fireplace, snow in the town square, and four faces dashing through it all.',
@@ -69,15 +92,33 @@ export const TEMPLATES = [
     emoji: '🔔',
     posterAt: 0.55,
     endLine: 'From {from} — dashing through the snow.',
-    shareCaption: '🔔 Dashing through the snow, {to} and the crew are ringing in “Jingle Bells” — a public-domain classic made with JibJab Alternative. #JingleBells #JibJabAlternative',
-    lines: makeLines([
-      'Dashing through the snow',
-      'In a one-horse open sleigh',
-      "O'er the fields we go",
-      'Laughing all the way',
-      'Jingle bells, jingle bells, jingle all the way',
-      'Oh what fun with {to} today!',
-    ]),
+    shareCaption: '🔔 Dashing through the snow, {to} and the crew are ringing in “Jingle Bells” — a classic made with JibJab Alternative. #JingleBells #JibJabAlternative',
+    lines: makeLines(
+      [
+        'Dashing through the snow',
+        'In a one-horse open sleigh',
+        "O'er the fields we go",
+        'Laughing all the way',
+        'Bells on bobtails ring',
+        'Making spirits bright',
+        'What fun it is to ride and sing',
+        'A sleighing song tonight',
+        'Jingle bells, jingle bells, jingle all the way',
+        'Oh what fun it is to ride in a one-horse open sleigh',
+      ],
+      [
+        [0.001, 0.084],
+        [0.084, 0.168],
+        [0.168, 0.252],
+        [0.252, 0.335],
+        [0.335, 0.418],
+        [0.418, 0.501],
+        [0.501, 0.585],
+        [0.585, 0.668],
+        [0.668, 0.831],
+        [0.831, 0.985],
+      ],
+    ),
   },
   {
     id: 'breakroom',
@@ -86,7 +127,16 @@ export const TEMPLATES = [
     categoryLabel: 'Office party',
     badge: '🎄 Office party',
     badgeTone: 'yellow',
-    songSubtitle: 'Office soul • 120 BPM',
+    songSubtitle: 'Orchestral waltz (3/4)',
+    recording: {
+      short: 'Kevin MacLeod (incompetech.com)',
+      attribution: 'We Wish you a Merry Christmas Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 4.0 License — ',
+      license: 'CC BY 4.0',
+      licenseUrl: 'http://creativecommons.org/licenses/by/4.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:We_Wish_you_a_Merry_Christmas_(ISRC_USUAN1100369).mp3',
+      sourceNote: 'Wikimedia Commons',
+      editNote: '24-second excerpt of the final section through the closing cadence; excerpted, faded, loudness-normalized and re-encoded (changes were made to the original).',
+    },
     trendTag: 'Traditional English carol',
     tagline: 'A breakroom waltz for the whole office crew.',
     themeBlurb: 'Cubicles, confetti, a cake on the copier, and three coworkers singing a centuries-old carol.',
@@ -98,7 +148,7 @@ export const TEMPLATES = [
     emoji: '🎄',
     posterAt: 0.56,
     endLine: 'From {from}, your favorite coworker (probably).',
-    shareCaption: '🎄 We wish you a merry Christmas, {to}! The whole office crew is singing “We Wish You a Merry Christmas” — a public-domain carol made with JibJab Alternative. #WeWishYouAMerryChristmas #JibJabAlternative',
+    shareCaption: '🎄 We wish you a merry Christmas, {to}! The whole office crew is singing “We Wish You a Merry Christmas” — a classic carol made with JibJab Alternative. #WeWishYouAMerryChristmas #JibJabAlternative',
     lines: makeLines([
       'We wish you a merry Christmas',
       'We wish you a merry Christmas',
@@ -115,7 +165,16 @@ export const TEMPLATES = [
     categoryLabel: 'Party',
     badge: '✨ Carol funk',
     badgeTone: 'lime',
-    songSubtitle: 'Funk gospel • 130 BPM',
+    songSubtitle: 'US Army Band · choir & band',
+    recording: {
+      short: 'United States Army Band',
+      attribution: 'Joy to the World — United States Army Band. Public domain (U.S. Army work, 2010).',
+      license: 'Public domain',
+      licenseUrl: null,
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Joy_To_The_World.ogg',
+      sourceNote: 'Wikimedia Commons',
+      editNote: '24-second excerpt: verse 1 spliced to the final sustained chord; fades and loudness normalization.',
+    },
     trendTag: 'Tune from 1836',
     tagline: 'Heavy bass. Joyful noise. Pass the aux.',
     themeBlurb: 'Neon street, 808 slides, cowbell on the hour, and a whole lot of gospel joy.',
@@ -127,15 +186,25 @@ export const TEMPLATES = [
     emoji: '✨',
     posterAt: 0.69,
     endLine: 'From {from}. Joy levels: maximum.',
-    shareCaption: '✨ Joy to the world! {to} and the whole block are bouncing through “Joy to the World” — a public-domain carol made with JibJab Alternative. #JoyToTheWorld #JibJabAlternative',
-    lines: makeLines([
-      'Joy to the world! The Lord is come',
-      'Let earth receive her King',
-      'Let every heart prepare Him room',
-      'And heaven and nature sing',
-      'Heaven and nature sing, heaven and nature sing',
-      'And heaven, and heaven, and nature sing!',
-    ]),
+    shareCaption: '✨ Joy to the world! {to} and the whole block are bouncing through “Joy to the World” — a classic carol made with JibJab Alternative. #JoyToTheWorld #JibJabAlternative',
+    lines: makeLines(
+      [
+        'Joy to the world! The Lord is come',
+        'Let earth receive her King',
+        'Let every heart prepare Him room',
+        'And heaven and nature sing',
+        'And heaven and nature sing',
+        'And heaven, and heaven, and nature sing!',
+      ],
+      [
+        [0.01, 0.152],
+        [0.167, 0.295],
+        [0.327, 0.502],
+        [0.513, 0.58],
+        [0.59, 0.69],
+        [0.712, 0.83],
+      ],
+    ),
   },
   {
     id: 'nocturne',
@@ -144,7 +213,16 @@ export const TEMPLATES = [
     categoryLabel: 'Cozy',
     badge: '🕯️ Cozy classic',
     badgeTone: 'green',
-    songSubtitle: 'Dramatic piano • 80 BPM',
+    songSubtitle: 'USAF concert band',
+    recording: {
+      short: 'USAF Band of the Golden West',
+      attribution: 'O Holy Night — United States Air Force Band of the Golden West, Concert Band. Public domain (U.S. Air Force work).',
+      license: 'Public domain',
+      licenseUrl: null,
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cantique_de_No%C3%ABl_(O_Holy_Night)_-_Concert_Band_-_United_States_Air_Force_Band_of_the_Golden_West.mp3',
+      sourceNote: 'Wikimedia Commons',
+      editNote: '24-second excerpt of the build and sustained climax; fades and loudness normalization.',
+    },
     trendTag: 'Carol from 1847',
     tagline: 'The stars are brightly shining. Cue the piano.',
     themeBlurb: 'Snow on the window, candlelight in the room, and two faces caught in a midnight hush.',
@@ -156,7 +234,7 @@ export const TEMPLATES = [
     emoji: '🕯️',
     posterAt: 0.56,
     endLine: 'From {from}, with love this Christmas.',
-    shareCaption: '🕯️ {to} stars in “O Holy Night” — a candlelit public-domain carol made with JibJab Alternative. #OHolyNight #JibJabAlternative',
+    shareCaption: '🕯️ {to} stars in “O Holy Night” — a candlelit classic carol made with JibJab Alternative. #OHolyNight #JibJabAlternative',
     lines: makeLines([
       'O holy night! The stars are brightly shining',
       "It is the night of our dear Savior's birth",
@@ -173,7 +251,16 @@ export const TEMPLATES = [
     categoryLabel: 'Party',
     badge: '🎷 Carol house',
     badgeTone: 'lime',
-    songSubtitle: 'Sax house • 120 BPM',
+    songSubtitle: 'Clarinet, horn & strings',
+    recording: {
+      short: 'Kevin MacLeod (incompetech.com)',
+      attribution: 'Angels We Have Heard on High Kevin MacLeod (incompetech.com) — Licensed under Creative Commons: By Attribution 3.0 License — ',
+      license: 'CC BY 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:Angels_We_Have_Heard_on_High_(ISRC_USUAN1100329).mp3',
+      sourceNote: 'Wikimedia Commons',
+      editNote: '24-second excerpt of the final section with a 1.2 s fade-out; excerpted, faded, loudness-normalized and re-encoded (changes were made to the original).',
+    },
     trendTag: 'French carol, 18th c.',
     tagline: 'The louder the sax, the bigger the Gloria.',
     themeBlurb: 'Five saxophonists, one rooftop sunset, and a horn section that simply refuses to read the room.',

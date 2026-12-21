@@ -1,5 +1,6 @@
-// Built-in songs: pre-rendered MP3 masters (made with our Web Audio synth) load
-// instantly; if a file is missing or cannot be decoded we fall back to live synthesis.
+// Built-in songs: 24-second MP3 clips cut from public-domain and Creative Commons
+// recordings load instantly; if a file is missing or cannot be decoded we fall back
+// to the live Web Audio synth.
 import { getBuiltInSong, SONG_DURATION } from './songs.js';
 import { getAudioContext } from './audio.js';
 

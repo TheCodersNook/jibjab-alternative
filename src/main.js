@@ -25,6 +25,7 @@ const templateFilters = byId('template-filters');
 const templateGrid = byId('template-grid');
 const trendList = byId('trend-list');
 const sourceChips = byId('source-chips');
+const creditList = byId('credit-list');
 
 const stageShell = byId('stage-shell');
 const stageCanvas = byId('stage-canvas');
@@ -564,6 +565,40 @@ function renderTrendSources() {
     a.textContent = `${src.label} ↗`;
     sourceChips.appendChild(a);
   }
+  renderRecordingCredits();
+}
+
+function renderRecordingCredits() {
+  creditList.innerHTML = '';
+  for (const t of TEMPLATES) {
+    const r = t.recording;
+    const li = document.createElement('li');
+    li.className = 'credit-item';
+
+    const line = document.createElement('p');
+    line.className = 'credit-line';
+    line.append(document.createTextNode(r.attribution));
+    if (r.licenseUrl) {
+      const licenseLink = document.createElement('a');
+      licenseLink.href = r.licenseUrl;
+      licenseLink.target = '_blank';
+      licenseLink.rel = 'noopener';
+      licenseLink.textContent = r.licenseUrl;
+      line.append(licenseLink);
+    }
+
+    const meta = document.createElement('p');
+    meta.className = 'credit-meta';
+    const source = document.createElement('a');
+    source.href = r.sourceUrl;
+    source.target = '_blank';
+    source.rel = 'noopener';
+    source.textContent = `Source: ${r.sourceNote} ↗`;
+    meta.append(source, document.createTextNode(` · Edited for this project: ${r.editNote}`));
+
+    li.append(line, meta);
+    creditList.appendChild(li);
+  }
 }
 
 // ───────────────────────────── Studio: cast panel ─────────────────────────────
@@ -633,7 +668,7 @@ function renderSongList() {
       <span class="song-tag">${song.categoryLabel}</span>
       <span class="song-check" aria-hidden="true">✓</span>`;
     $('strong', btn).textContent = song.title;
-    $('small', btn).textContent = `${song.songSubtitle} · public-domain carol`;
+    $('small', btn).textContent = `${song.recording.short} · ${song.recording.license}`;
     songList.appendChild(btn);
   }
 
@@ -745,7 +780,7 @@ function updateNowPlaying() {
   if (getTrackKey() === 'custom' && state.audio) {
     nowPlaying.textContent = `🎧 ${state.audio.name} · your track`;
   } else {
-    nowPlaying.textContent = `${t.emoji} ${t.title} · public-domain carol`;
+    nowPlaying.textContent = `${t.emoji} ${t.title} · ${t.recording.license}`;
   }
 }
 
@@ -806,7 +841,7 @@ function updateExportSummary() {
   const rows = [
     ['Starring', `${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'} · for ${names.to}`],
     ['Carol', t.title],
-    ['Sound', custom ? `Your upload · ${state.audio.name}` : `Public-domain carol · ${t.songSubtitle}`],
+    ['Sound', custom ? `Your upload · ${state.audio.name}` : `${t.songSubtitle} · ${t.recording.license}`],
     ['MP4', `${f.ratio} · ${f.width}×${f.height} · 30 fps`],
     ['Length', `${formatSeconds(dur)} sec`],
   ];
@@ -833,7 +868,7 @@ function updateExportFacts() {
   exportFormatChip.textContent = f.ratio;
   exportFactCast.textContent = `${t.castCount} ${t.castCount === 1 ? 'face' : 'faces'} · ${names.to}`;
   exportFactSong.textContent = t.title;
-  exportFactAudio.textContent = custom ? `Your upload · ${state.audio.name}` : 'Public-domain carol · synthesized';
+  exportFactAudio.textContent = custom ? `Your upload · ${state.audio.name}` : `${t.recording.license} recording`;
   exportFactFormat.textContent = `${f.ratio} · ${f.width}×${f.height} · 30 fps`;
   exportFactLength.textContent = `${formatSeconds(dur)} seconds`;
 }
@@ -1017,7 +1052,7 @@ async function handlePlayPause() {
   }
 }
 
-// Load the audio for the selected track (built-in synth song or the uploaded clip).
+// Load the audio for the selected track (built-in recording or the uploaded clip).
 function selectTrack() {
   const myToken = ++audioToken;
   player.pause();

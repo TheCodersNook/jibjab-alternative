@@ -1,5 +1,6 @@
-// Six public-domain Christmas carols, arranged and synthesized from scratch with Web Audio.
-// The melodies and lyrics are traditional/public domain; every sound and recording here is original.
+// Live fallback synth for the six carols. The bundled clips in public/audio/ are not
+// produced by this module: they are 24-second excerpts from Wikimedia Commons recordings
+// (see src/data/templates.js for credits). This synth runs only if a clip fails to load.
 import { Studio, createOfflineContext, mtof } from './studio.js';
 
 export const SONG_DURATION = 24;
