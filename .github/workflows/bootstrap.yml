@@ -1,0 +1,46 @@
+name: Bootstrap carol bundle
+
+on:
+  push:
+    paths:
+      - '.github/workflows/bootstrap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Download and apply source bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://tmpfiles.org/w6AIhc3zcI50/carols-site.zip" -o /tmp/page.html
+          DL=$(grep -oE 'https://tmpfiles\.org/dl/[^"]+' /tmp/page.html | head -1 || true)
+          echo "signed link: $DL"
+          test -n "$DL"
+          curl -fsSL "$DL" -o /tmp/site.zip
+          ls -lh /tmp/site.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q /tmp/site.zip -d /tmp/site
+          cp -r /tmp/site/. ./
+          git status --short | head -30
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "TheCodersNook"
+          git config user.email "TheCodersNook@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Replace trend songs with six public-domain Christmas carols"
+            git push origin HEAD:main
+          fi
